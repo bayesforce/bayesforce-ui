@@ -1,7 +1,9 @@
 @import '@fontsource-variable/dm-sans/wght.css';
+@import 'katex/dist/katex.min.css';
 @import './atoms/badges.css';
 @import './atoms/inputs.css';
 @import './atoms/loading.css';
+@import './atoms/typography.css';
 
 :root {
   --bf-signal-red: #e52329;

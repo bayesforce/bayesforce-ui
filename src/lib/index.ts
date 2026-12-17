@@ -51,3 +51,18 @@ export { default as ProgressRing } from './atoms/ProgressRing.svelte';
 export type { ProgressRingSize, ProgressRingSection } from './atoms/ProgressRing.svelte';
 export { default as Skeleton } from './atoms/Skeleton.svelte';
 export type { SkeletonVariant, SkeletonSize, SkeletonDimension, SkeletonParagraph } from './atoms/Skeleton.svelte';
+
+export { default as Text } from './atoms/Text.svelte';
+export type { TextElement, TextTransform } from './atoms/Text.svelte';
+export { default as Title } from './atoms/Title.svelte';
+export type { TitleTag, TitleWeight } from './atoms/Title.svelte';
+export { default as Paragraph } from './atoms/Paragraph.svelte';
+export type { ParagraphElement, ParagraphSize } from './atoms/Paragraph.svelte';
+export { default as Typing } from './atoms/Typing.svelte';
+export type { TypingElement } from './atoms/Typing.svelte';
+export { default as HtmlText } from './atoms/HtmlText.svelte';
+export type { HtmlTextElement } from './atoms/HtmlText.svelte';
+export { default as LatexText } from './atoms/LatexText.svelte';
+export type { LatexTextElement } from './atoms/LatexText.svelte';
+export type { LatexErrorMode } from './atoms/latexRender.js';
+export type { TypographySize, TypographyColor, TypographyFont, TypographyAlign, TypographyDecoration } from './atoms/typographyTypes.js';

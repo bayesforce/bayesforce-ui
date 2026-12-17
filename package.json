@@ -45,6 +45,8 @@
     "@sveltejs/kit": "3.5.3",
     "@sveltejs/package": "3.0.3",
     "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "@types/katex": "^0.16.8",
+    "@types/sanitize-html": "^2.16.2",
     "publint": "0.3.25",
     "storybook": "11.0.7",
     "svelte": "5.61.1",
@@ -55,6 +57,9 @@
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",
     "@hugeicons/core-free-icons": "4.3.0",
-    "highlight.js": "11.13.0"
+    "entities": "^9.0.0",
+    "highlight.js": "11.13.0",
+    "katex": "^0.19.1",
+    "sanitize-html": "^2.19.0"
   }
 }
