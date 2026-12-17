@@ -79,3 +79,5 @@ button.bf-stepper__head:focus-visible { outline: 2px solid var(--bf-graphite); o
 .bf-tree__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media(max-width:620px) { .bf-stepper--horizontal .bf-stepper__copy small { display: none; } .bf-stepper--horizontal .bf-stepper__connector { margin-inline: 7px; } }
 @media(prefers-reduced-motion:reduce) { .bf-tabs__tab,.bf-tree__toggle span { transition: none; } }
+
+.bf-tree__checkbox{display:grid;place-items:center;flex:none;width:15px;height:15px;box-sizing:border-box;border:1px solid #a9b2aa;border-radius:4px;background:#fff;color:#fff}.bf-tree__checkbox--checked{border-color:var(--bf-graphite);background:var(--bf-graphite)}.bf-tree__checkbox--checked .bf-icon{color:#fff}.bf-tree__checkbox--placeholder{border-color:transparent;background:transparent}

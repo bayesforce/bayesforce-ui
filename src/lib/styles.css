@@ -8,6 +8,7 @@
 @import './molecules/dropdown.css';
 @import './molecules/navigation.css';
 @import './organisms/sidebar.css';
+@import './molecules/selects.css';
 
 :root {
   --bf-signal-red: #e52329;

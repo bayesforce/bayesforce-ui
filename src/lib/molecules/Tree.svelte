@@ -6,9 +6,9 @@
   export type TreeKey = string | number;
   export type TreeNode = { id: TreeKey; label: string | Snippet; icon?: IconName; children?: TreeNode[]; disabled?: boolean; data?: unknown };
   type VisibleNode = { node: TreeNode; depth: number; parent?: TreeKey; position: number; setSize: number };
-  let { data, defaultExpandedKeys = [], expandedKeys = $bindable(defaultExpandedKeys), defaultSelectedKeys = [], selectedKeys = $bindable(defaultSelectedKeys), selectable = true, multiple = false, onExpand, onSelect, renderNode, showLines = true, class: className = '' }: {
+  let { data, defaultExpandedKeys = [], expandedKeys = $bindable(defaultExpandedKeys), defaultSelectedKeys = [], selectedKeys = $bindable(defaultSelectedKeys), selectable = true, multiple = false, showCheckboxes = false, canSelect, onExpand, onSelect, renderNode, showLines = true, class: className = '' }: {
     data: TreeNode[]; defaultExpandedKeys?: TreeKey[]; expandedKeys?: TreeKey[]; defaultSelectedKeys?: TreeKey[]; selectedKeys?: TreeKey[];
-    selectable?: boolean; multiple?: boolean; onExpand?: (keys: TreeKey[], node: TreeNode) => void; onSelect?: (keys: TreeKey[], node: TreeNode) => void;
+    selectable?: boolean; multiple?: boolean; showCheckboxes?: boolean; canSelect?: (node: TreeNode) => boolean; onExpand?: (keys: TreeKey[], node: TreeNode) => void; onSelect?: (keys: TreeKey[], node: TreeNode) => void;
     renderNode?: Snippet<[TreeNode]>; showLines?: boolean; class?: string;
   } = $props();
   let root: HTMLElement;
@@ -32,7 +32,7 @@
     onExpand?.(expandedKeys, node);
   }
   function select(node: TreeNode) {
-    if (node.disabled || !selectable) return;
+    if (node.disabled || !selectable || (canSelect && !canSelect(node))) return;
     selectedKeys = multiple
       ? selectedKeys.includes(node.id) ? selectedKeys.filter((key) => key !== node.id) : [...selectedKeys, node.id]
       : [node.id];
@@ -90,6 +90,9 @@
         <button type="button" class="bf-tree__toggle" aria-label={`${expandedKeys.includes(node.id) ? 'Collapse' : 'Expand'} ${typeof node.label === 'string' ? node.label : 'node'}`} aria-expanded={expandedKeys.includes(node.id)} disabled={node.disabled} tabindex="-1" onclick={() => expand(node)}><span class:bf-tree__chevron--open={expandedKeys.includes(node.id)}><Icon name="ChevronRight" size="xs" /></span></button>
       {:else}<span class="bf-tree__toggle bf-tree__toggle--empty" aria-hidden="true"></span>{/if}
       <div class="bf-tree__item" class:bf-tree__item--selected={selectedKeys.includes(node.id)} class:bf-tree__item--disabled={node.disabled} role="treeitem" data-tree-key={String(node.id)} aria-level={depth} aria-posinset={position} aria-setsize={setSize} aria-expanded={node.children?.length ? expandedKeys.includes(node.id) : undefined} aria-selected={selectable ? selectedKeys.includes(node.id) : undefined} aria-disabled={node.disabled || undefined} tabindex={node.disabled ? -1 : (focusedId ?? visible.find(({ node }) => !node.disabled)?.node.id) === node.id ? 0 : -1} onkeydown={keydown} onclick={() => { if (node.disabled) return; focusedId = node.id; select(node); if (node.children?.length) expand(node); }}>
+        {#if showCheckboxes}
+          {#if !canSelect || canSelect(node)}<span class="bf-tree__checkbox" class:bf-tree__checkbox--checked={selectedKeys.includes(node.id)} aria-hidden="true">{#if selectedKeys.includes(node.id)}<Icon name="Check" size="xs" />{/if}</span>{:else}<span class="bf-tree__checkbox bf-tree__checkbox--placeholder" aria-hidden="true"></span>{/if}
+        {/if}
         {#if node.icon}<Icon name={node.icon} size="sm" />{/if}
         <span class="bf-tree__label">{#if renderNode}{@render renderNode(node)}{:else if typeof node.label === 'string'}{node.label}{:else}{@render node.label()}{/if}</span>
       </div>
