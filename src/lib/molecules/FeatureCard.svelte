@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Badge from '../atoms/Badge.svelte';
+  import Badge from '../atoms/Badges/Badge.svelte';
 
   let {
     title,
@@ -15,7 +15,7 @@
 </script>
 
 <article class={`bf-feature-card ${className}`}>
-  {#if eyebrow}<Badge tone="accent">{eyebrow}</Badge>{/if}
+  {#if eyebrow}<Badge color="primary" variant="outline">{eyebrow}</Badge>{/if}
   <h3>{title}</h3>
   <p>{description}</p>
 </article>

@@ -51,7 +51,7 @@
               <a href="/?path=/story/atoms-button--primary" target="_top">Browse atoms <span aria-hidden="true">↗</span></a>
             </div>
             <div class="level-example atom-example" aria-label="Button and badge examples">
-              <Badge tone="accent">New</Badge>
+              <Badge color="primary" variant="outline">New</Badge>
               <Button>Continue</Button>
             </div>
           </article>
