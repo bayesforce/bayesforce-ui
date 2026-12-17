@@ -79,3 +79,15 @@ export { default as PopConfirm } from './molecules/PopConfirm.svelte';
 export type { Placement } from './molecules/floating.js';
 export { default as Dropdown } from './molecules/Dropdown.svelte';
 export type { DropdownMenuItem, DropdownKey, DropdownTrigger, DropdownPlacement, DropdownClassNames } from './molecules/dropdown.js';
+
+export { default as Tabs } from './molecules/Tabs.svelte';
+export type { TabItem } from './molecules/Tabs.svelte';
+export { default as Breadcrumbs } from './molecules/Breadcrumbs.svelte';
+export type { BreadcrumbItem } from './molecules/Breadcrumbs.svelte';
+export { default as Stepper } from './molecules/Stepper.svelte';
+export type { StepItem } from './molecules/Stepper.svelte';
+export { default as Pager } from './molecules/Pager.svelte';
+export { default as Tree } from './molecules/Tree.svelte';
+export type { TreeNode, TreeKey } from './molecules/Tree.svelte';
+export { default as Sidebar } from './organisms/Sidebar.svelte';
+export type { SidebarItem, SidebarGroup, SidebarVariant, SidebarClassNames } from './organisms/sidebar.js';

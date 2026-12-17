@@ -6,6 +6,8 @@
 @import './atoms/typography.css';
 @import './molecules/molecules.css';
 @import './molecules/dropdown.css';
+@import './molecules/navigation.css';
+@import './organisms/sidebar.css';
 
 :root {
   --bf-signal-red: #e52329;
