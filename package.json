@@ -37,9 +37,6 @@
     "storybook": "storybook dev -p 6006",
     "storybook:build": "storybook build"
   },
-  "dependencies": {
-    "@fontsource-variable/manrope": "5.3.2"
-  },
   "peerDependencies": {
     "svelte": "^5.0.0"
   },
@@ -55,5 +52,8 @@
     "svelte-check": "4.8.1",
     "typescript": "6.0.3",
     "vite": "8.4.4"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1"
   }
 }

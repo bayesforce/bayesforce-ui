@@ -1,4 +1,4 @@
-@import '@fontsource-variable/manrope/wght.css';
+@import '@fontsource-variable/dm-sans/wght.css';
 
 :root {
   --bf-signal-red: #e52329;
@@ -8,5 +8,5 @@
   --bf-slate-gray: #62666c;
   --bf-border-gray: #e2e1dd;
   --bf-surface-ivory: #f0efeb;
-  --bf-font-body: 'Manrope Variable', sans-serif;
+  --bf-font-body: 'DM Sans Variable', sans-serif;
 }
