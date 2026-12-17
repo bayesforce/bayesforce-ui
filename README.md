@@ -28,7 +28,7 @@ pnpm add @bayesforce/ui
 <Button type="submit">Continue</Button>
 ```
 
-The stylesheet provides Bayesforce color and typography tokens and loads Manrope. The package exports `Button`.
+The stylesheet provides Bayesforce color and typography tokens and loads Manrope. The package exports `Button`, `Badge`, `FeatureCard`, and `FeatureGrid`.
 
 ## Develop
 
@@ -37,4 +37,7 @@ Use Node.js 24.16.0 and pnpm 11.23.0.
 ```sh
 pnpm install --frozen-lockfile
 pnpm validate
+pnpm storybook
 ```
+
+Components are organized as atoms, molecules, and organisms in `src/lib`. Stories live in `stories` and can be built with `pnpm storybook:build`.
