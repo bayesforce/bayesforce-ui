@@ -55,8 +55,9 @@
     let finished = false;
     let interval: ReturnType<typeof setInterval>;
     function update() {
-      secondsLeft = Number.isFinite(deadline) ? Math.max(0, Math.ceil((deadline - Date.now()) / 1000)) : 0;
-      if (secondsLeft === 0 && !finished) {
+      const remaining = Number.isFinite(deadline) ? Math.max(0, Math.ceil((deadline - Date.now()) / 1000)) : 0;
+      secondsLeft = remaining;
+      if (remaining === 0 && !finished) {
         finished = true;
         clearInterval(interval);
         onFinish?.();

@@ -28,7 +28,7 @@ pnpm add @bayesforce/ui
 <Button type="submit">Continue</Button>
 ```
 
-The stylesheet provides Bayesforce color and typography tokens and loads DM Sans. The package exports `Button`, `CountDown`, `FileItem`, `Avatar`, `AvatarsGroup`, `Badge`, `Chip`, `Icon`, `ChatMessage`, `CodeDisplay`, `FeatureCard`, and `FeatureGrid`.
+The stylesheet provides Bayesforce color and typography tokens and loads DM Sans. Components include buttons, icons, avatars, badges, chat messages, code display, file items, and form inputs. See Storybook for the complete component catalogue and interactive examples.
 
 ## Develop
 
