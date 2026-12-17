@@ -33,7 +33,7 @@
   {/if}
   {#if removable}
     <button type="button" class={`bf-chip-remove ${classNames.removeButton ?? ''}`} aria-label={removeLabel ?? 'Remove'} {disabled} onclick={onRemove}>
-      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" /></svg>
+      <Icon name="Close" size={12} strokeWidth={2} />
     </button>
   {/if}
 </span>

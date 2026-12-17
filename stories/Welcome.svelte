@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Badge, Button, FeatureCard, FeatureGrid } from '../src/lib';
+  import { Badge, Button, FeatureCard, FeatureGrid, Icon } from '../src/lib';
 
   const examples = [
     {
@@ -28,7 +28,7 @@
         <h1 id="welcome-title">Build familiar interfaces<br />with a shared foundation<span class="period">.</span></h1>
         <p class="lead">Bayesforce UI brings our design tokens and reusable components into one package for the Bayesforce products. Use this catalog to see each component in context, explore its states, and choose the right level of composition.</p>
         <div class="intro-actions">
-          <a class="primary-link" href="/?path=/story/atoms-button--primary" target="_top">Explore components <span aria-hidden="true">↗</span></a>
+          <a class="primary-link" href="/?path=/story/atoms-button--primary" target="_top">Explore components <Icon name="ArrowUpRight" size={14} /></a>
           <span>DM Sans · shared color tokens · Svelte 5</span>
         </div>
       </section>
@@ -48,7 +48,7 @@
               <span class="number">01 / Foundation</span>
               <h3>Atoms</h3>
               <p>Single purpose elements with consistent styling and behavior. A Button expresses an action; a Badge gives a compact status or label.</p>
-              <a href="/?path=/story/atoms-button--primary" target="_top">Browse atoms <span aria-hidden="true">↗</span></a>
+              <a href="/?path=/story/atoms-button--primary" target="_top">Browse atoms <Icon name="ArrowUpRight" size={14} /></a>
             </div>
             <div class="level-example atom-example" aria-label="Button and badge examples">
               <Badge color="primary" variant="subtle">New</Badge>
@@ -61,7 +61,7 @@
               <span class="number">02 / Pattern</span>
               <h3>Molecules</h3>
               <p>Small combinations that solve a recurring task. FeatureCard brings a label, heading, and explanation into one reusable unit.</p>
-              <a href="/?path=/story/molecules-featurecard--with-eyebrow" target="_top">Browse molecules <span aria-hidden="true">↗</span></a>
+              <a href="/?path=/story/molecules-featurecard--with-eyebrow" target="_top">Browse molecules <Icon name="ArrowUpRight" size={14} /></a>
             </div>
             <div class="level-example card-example">
               <FeatureCard eyebrow="In focus" title="Make the next step clear" description="Show the detail that helps someone move forward." />
@@ -73,7 +73,7 @@
               <span class="number">03 / Section</span>
               <h3>Organisms</h3>
               <p>Larger sections that arrange smaller components into a complete experience. FeatureGrid gives several cards a heading, context, and responsive layout.</p>
-              <a href="/?path=/story/organisms-featuregrid--three-features" target="_top">Browse organisms <span aria-hidden="true">↗</span></a>
+              <a href="/?path=/story/organisms-featuregrid--three-features" target="_top">Browse organisms <Icon name="ArrowUpRight" size={14} /></a>
             </div>
             <div class="level-example grid-example">
               <FeatureGrid heading="A clearer way forward" features={examples} />
