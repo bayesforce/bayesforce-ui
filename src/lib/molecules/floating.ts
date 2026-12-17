@@ -23,19 +23,42 @@ export function floatingPosition(anchor: HTMLElement, panel: HTMLElement, prefer
 }
 
 /** Keep trigger interaction on its actual button or link, never a nested button wrapper. */
-export function triggerAction(node: HTMLElement, handlers: { click?: () => void; enter?: () => void; leave?: () => void; focus?: () => void; blur?: () => void }) {
+export function triggerAction(node: HTMLElement, handlers: {
+  click?: (event: MouseEvent) => void;
+  contextmenu?: (event: MouseEvent) => void;
+  keydown?: (event: KeyboardEvent) => void;
+  enter?: () => void;
+  leave?: () => void;
+  focus?: () => void;
+  blur?: () => void;
+}) {
   const child = node.firstElementChild as HTMLElement | null;
   if (!child) return;
   let active = handlers;
-  const click = () => active.click?.();
+  const click = (event: MouseEvent) => active.click?.(event);
+  const contextmenu = (event: MouseEvent) => active.contextmenu?.(event);
+  const keydown = (event: KeyboardEvent) => active.keydown?.(event);
   const enter = () => active.enter?.();
   const leave = (event: PointerEvent) => { if (!node.contains(event.relatedTarget as Node)) active.leave?.(); };
   const focus = () => active.focus?.();
   const blur = (event: FocusEvent) => { if (!node.contains(event.relatedTarget as Node)) active.blur?.(); };
   child.addEventListener('click', click);
+  child.addEventListener('contextmenu', contextmenu);
+  child.addEventListener('keydown', keydown);
   node.addEventListener('pointerenter', enter);
   node.addEventListener('pointerleave', leave);
   node.addEventListener('focusin', focus);
   node.addEventListener('focusout', blur);
-  return { update(next: typeof handlers) { active = next; }, destroy() { child.removeEventListener('click', click); node.removeEventListener('pointerenter', enter); node.removeEventListener('pointerleave', leave); node.removeEventListener('focusin', focus); node.removeEventListener('focusout', blur); } };
+  return {
+    update(next: typeof handlers) { active = next; },
+    destroy() {
+      child.removeEventListener('click', click);
+      child.removeEventListener('contextmenu', contextmenu);
+      child.removeEventListener('keydown', keydown);
+      node.removeEventListener('pointerenter', enter);
+      node.removeEventListener('pointerleave', leave);
+      node.removeEventListener('focusin', focus);
+      node.removeEventListener('focusout', blur);
+    }
+  };
 }

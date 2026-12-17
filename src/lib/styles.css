@@ -5,6 +5,7 @@
 @import './atoms/loading.css';
 @import './atoms/typography.css';
 @import './molecules/molecules.css';
+@import './molecules/dropdown.css';
 
 :root {
   --bf-signal-red: #e52329;

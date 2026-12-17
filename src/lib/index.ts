@@ -77,3 +77,5 @@ export { default as Popover } from './molecules/Popover.svelte';
 export { default as Tooltip } from './molecules/Tooltip.svelte';
 export { default as PopConfirm } from './molecules/PopConfirm.svelte';
 export type { Placement } from './molecules/floating.js';
+export { default as Dropdown } from './molecules/Dropdown.svelte';
+export type { DropdownMenuItem, DropdownKey, DropdownTrigger, DropdownPlacement, DropdownClassNames } from './molecules/dropdown.js';
