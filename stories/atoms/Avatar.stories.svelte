@@ -1,8 +1,8 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/sveltekit';
-  import Avatar from '../../../src/lib/atoms/Badges/Avatar.svelte';
+  import Avatar from '../../src/lib/atoms/Avatar.svelte';
   const { Story } = defineMeta({
-    title: 'Atoms/Badges/Avatar', component: Avatar,
+    title: 'Atoms/Avatar', component: Avatar,
     argTypes: {
       size: { control: 'select', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
       status: { control: 'select', options: [undefined, 'online', 'offline', 'busy', 'away'] }

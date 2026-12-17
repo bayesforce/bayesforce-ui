@@ -1,5 +1,5 @@
 @import '@fontsource-variable/dm-sans/wght.css';
-@import './atoms/Badges/badges.css';
+@import './atoms/badges.css';
 
 :root {
   --bf-signal-red: #e52329;

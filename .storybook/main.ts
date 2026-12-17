@@ -5,6 +5,7 @@ const config: StorybookConfig = {
   addons: [],
   staticDirs: [
     { from: '../stories/assets', to: '/brand' },
+    { from: '../stories/assets/favicon.svg', to: '/favicon.svg' },
     { from: './assets', to: '/fonts' }
   ],
   features: {

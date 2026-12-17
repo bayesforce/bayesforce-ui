@@ -1,13 +1,13 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/sveltekit';
-  import AvatarsGroup from '../../../src/lib/atoms/Badges/AvatarsGroup.svelte';
+  import AvatarsGroup from '../../src/lib/atoms/AvatarsGroup.svelte';
   const avatars = [
     { name: 'Sarah Chen', color: '#e9d5ad' }, { name: 'Marcus Vance', color: '#bec8d2' },
     { name: 'Elena Rostova', color: '#d7c6ed' }, { name: 'David Kim', color: '#c5ded6' },
     { name: 'Alex Johnson', color: '#ecc6c2' }, { name: 'Chloe Bennett', color: '#cbd6e9' }
   ];
   const { Story } = defineMeta({
-    title: 'Atoms/Badges/AvatarsGroup', component: AvatarsGroup,
+    title: 'Atoms/AvatarsGroup', component: AvatarsGroup,
     argTypes: { size: { control: 'select', options: ['xs', 'sm', 'md', 'lg', 'xl'] } }
   });
 </script>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Badge from '../atoms/Badges/Badge.svelte';
+  import Badge from '../atoms/Badge.svelte';
 
   let {
     title,

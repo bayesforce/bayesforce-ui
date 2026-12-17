@@ -1,9 +1,9 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/sveltekit';
-  import Chip from '../../../src/lib/atoms/Badges/Chip.svelte';
-  import Avatar from '../../../src/lib/atoms/Badges/Avatar.svelte';
+  import Chip from '../../src/lib/atoms/Chip.svelte';
+  import Avatar from '../../src/lib/atoms/Avatar.svelte';
   const { Story } = defineMeta({
-    title: 'Atoms/Badges/Chip', component: Chip,
+    title: 'Atoms/Chip', component: Chip,
     argTypes: {
       color: { control: 'select', options: ['primary', 'accent', 'success', 'warning', 'danger', 'info', 'neutral'] },
       variant: { control: 'select', options: ['subtle', 'solid', 'outline'] },

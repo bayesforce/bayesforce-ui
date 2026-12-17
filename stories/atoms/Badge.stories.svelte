@@ -1,11 +1,11 @@
 <script module lang="ts">
   import { defineMeta } from '@storybook/sveltekit';
-  import Badge from '../../../src/lib/atoms/Badges/Badge.svelte';
-  import Button from '../../../src/lib/atoms/Button.svelte';
+  import Badge from '../../src/lib/atoms/Badge.svelte';
+  import Button from '../../src/lib/atoms/Button.svelte';
   const colors = ['primary', 'accent', 'success', 'warning', 'danger', 'info', 'neutral'] as const;
   const variants = ['subtle', 'solid', 'outline'] as const;
   const { Story } = defineMeta({
-    title: 'Atoms/Badges/Badge', component: Badge,
+    title: 'Atoms/Badge', component: Badge,
     argTypes: {
       color: { control: 'select', options: colors }, variant: { control: 'select', options: variants },
       size: { control: 'select', options: ['sm', 'md', 'lg'] },
