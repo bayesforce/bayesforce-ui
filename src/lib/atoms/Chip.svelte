@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
-  import LeadIcon from './LeadIcon.svelte';
+  import Icon from './Icon.svelte';
   import type { BadgeColor, BadgeIconName, BadgeSize, BadgeVariant } from './types.js';
 
   type Slots = { root?: string; avatar?: string; icon?: string; label?: string; removeButton?: string };
@@ -20,7 +20,7 @@
 
 {#snippet content()}
   {#if avatar}<span class={`bf-chip-avatar ${classNames.avatar ?? ''}`}>{@render avatar()}</span>{/if}
-  {#if prefix || prefixIcon}<span class={`bf-chip-icon ${classNames.icon ?? ''}`}>{#if prefix}{@render prefix()}{:else if prefixIcon}<LeadIcon name={prefixIcon} size={size === 'sm' ? 12 : size === 'lg' ? 16 : 14} />{/if}</span>{/if}
+  {#if prefix || prefixIcon}<span class={`bf-chip-icon ${classNames.icon ?? ''}`}>{#if prefix}{@render prefix()}{:else if prefixIcon}<Icon name={prefixIcon} size={size === 'sm' ? 12 : size === 'lg' ? 16 : 14} />{/if}</span>{/if}
   <span class={classNames.label ?? ''}>{@render children()}</span>
 {/snippet}
 

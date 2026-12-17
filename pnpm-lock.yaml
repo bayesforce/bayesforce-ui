@@ -11,6 +11,9 @@ importers:
       '@fontsource-variable/dm-sans':
         specifier: 5.3.1
         version: 5.3.1
+      '@hugeicons/core-free-icons':
+        specifier: 4.3.0
+        version: 4.3.0
     devDependencies:
       '@storybook/sveltekit':
         specifier: 11.0.7
@@ -212,6 +215,9 @@ packages:
 
   '@fontsource-variable/dm-sans@5.3.1':
     resolution: {integrity: sha512-0BcrkzE8zG/6tShi1iXIZ2HXRflTtgtKICxRGOOls/+oxrOhDRbDGdmHvRIe4DY6XcDVP6fukIQJGBSmNEygeg==}
+
+  '@hugeicons/core-free-icons@4.3.0':
+    resolution: {integrity: sha512-5DC5gq2psNDKBQThOjpuFCtMco8nl2FkrBzZgG15cFGM0kSwUoych/pw0DmjBygF9qRDITdBPtmzJqLsOeImMg==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1128,6 +1134,8 @@ snapshots:
     optional: true
 
   '@fontsource-variable/dm-sans@5.3.1': {}
+
+  '@hugeicons/core-free-icons@4.3.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

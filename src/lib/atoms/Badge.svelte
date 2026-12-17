@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
-  import LeadIcon from './LeadIcon.svelte';
+  import Icon from './Icon.svelte';
   import type { BadgeColor, BadgeIconName, BadgeSize, BadgeVariant } from './types.js';
 
   type Placement = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left';
@@ -35,7 +35,7 @@
       style={wrapper ? inlineOffset : undefined}
       aria-label={wrapper && dot ? 'New notification' : wrapper && hasCount ? `${displayCount} notifications` : undefined}>
       {#if dot && !wrapper}<span class={`bf-badge-dot ${classNames.dot ?? ''}`} aria-hidden="true"></span>{/if}
-      {#if !wrapper && (prefix || prefixIcon)}<span class={classNames.icon ?? ''}>{#if prefix}{@render prefix()}{:else if prefixIcon}<LeadIcon name={prefixIcon} size={size === 'sm' ? 12 : size === 'lg' ? 16 : 14} />{/if}</span>{/if}
+      {#if !wrapper && (prefix || prefixIcon)}<span class={classNames.icon ?? ''}>{#if prefix}{@render prefix()}{:else if prefixIcon}<Icon name={prefixIcon} size={size === 'sm' ? 12 : size === 'lg' ? 16 : 14} />{/if}</span>{/if}
       {#if hasCount && !(wrapper && dot)}<span class={classNames.label ?? ''}>{displayCount}</span>
       {:else if !wrapper && children}<span class={classNames.label ?? ''}>{@render children()}</span>{/if}
     </span>
