@@ -20,8 +20,7 @@
 <Story name="Status and fallback" asChild>
   <div class="row">
     <Avatar name="Sarah Chen" status="online" /><Avatar name="Marcus Vance" status="busy" />
-    <Avatar name="Elena Rostova" status="away" /><Avatar name="David Kim" status="offline" />
-    <Avatar name="Alex Johnson" src="/missing-avatar.png" color="#7c3aed" />
+    <Avatar name="Elena Rostova" status="away" /><Avatar name="David Kim" src="/missing-avatar.png" status="offline" />
   </div>
 </Story>
 

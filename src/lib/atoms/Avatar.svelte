@@ -10,7 +10,6 @@
     alt,
     size = 'md',
     status,
-    color,
     class: className = '',
     classNames = {},
     ...attributes
@@ -20,7 +19,6 @@
     alt?: string;
     size?: AvatarSize;
     status?: AvatarStatus;
-    color?: string;
     classNames?: Slots;
   } = $props();
 
@@ -40,7 +38,6 @@
   <div
     {...attributes}
     class={`bf-avatar ${className} ${classNames.root ?? ''}`}
-    style:background-color={color}
     role={name || alt ? 'img' : undefined}
     aria-label={name || alt || undefined}
   >
@@ -68,5 +65,5 @@
   .bf-avatar-status--online { background: #278800; }
   .bf-avatar-status--offline { background: #8e9e9c; }
   .bf-avatar-status--busy { background: #d32029; }
-  .bf-avatar-status--away { background: #ad4e00; }
+  .bf-avatar-status--away { background: #4b7699; }
 </style>

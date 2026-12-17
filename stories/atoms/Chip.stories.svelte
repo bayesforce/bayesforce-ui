@@ -31,7 +31,7 @@
   {/each}
 </div></Story>
 <Story name="Icon and avatar leads" asChild><div class="row">
-  <Chip color="neutral" shape="pill">{#snippet avatar()}<Avatar name="Sagar Shah" size="xs" color="#d7c6ed" />{/snippet}Sagar Shah</Chip>
+  <Chip color="neutral" shape="pill">{#snippet avatar()}<Avatar name="Sagar Shah" size="xs" />{/snippet}Sagar Shah</Chip>
   <Chip color="warning" prefixIcon="Star">4.9 rating</Chip>
   <Chip color="success" variant="solid" prefixIcon="Check">Verified user</Chip>
   <Chip color="danger" variant="outline" prefixIcon="Lock">Restricted</Chip>

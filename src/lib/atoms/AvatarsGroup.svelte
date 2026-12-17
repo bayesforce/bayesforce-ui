@@ -4,7 +4,7 @@
   import type { AvatarSize } from './types.js';
 
   /** Every visible avatar is derived from caller data; the component carries no sample people. */
-  export type AvatarItem = { name?: string; src?: string; color?: string };
+  export type AvatarItem = { name?: string; src?: string };
   type Slots = { root?: string; item?: string; overflow?: string };
   let {
     avatars,
