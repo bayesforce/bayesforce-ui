@@ -1,3 +1,6 @@
+export { default as CountDown } from './atoms/CountDown.svelte';
+export type { CountDownFormat, CountDownVariant } from './atoms/CountDown.svelte';
+export { default as FileItem } from './atoms/FileItem.svelte';
 export { default as Button } from './atoms/Button.svelte';
 export type { ButtonVariant, ButtonSize } from './atoms/Button.svelte';
 export { default as Avatar } from './atoms/Avatar.svelte';
