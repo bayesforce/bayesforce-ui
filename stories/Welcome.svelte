@@ -1,18 +1,5 @@
 <script lang="ts">
-  import { Badge, Button, FeatureCard, FeatureGrid, Icon } from '../src/lib';
-
-  const examples = [
-    {
-      eyebrow: '01',
-      title: 'Start with a clear action',
-      description: 'Give the primary step a visible place in the interface.'
-    },
-    {
-      eyebrow: '02',
-      title: 'Explain the value',
-      description: 'Pair a short heading with the context a person needs.'
-    }
-  ];
+  import { Autocomplete, Badge, Button, Card, Icon } from '../src/lib';
 </script>
 
 <div class="welcome">
@@ -47,12 +34,11 @@
             <div class="level-copy">
               <span class="number">01 / Foundation</span>
               <h3>Atoms</h3>
-              <p>Single purpose elements with consistent styling and behavior. A Button expresses an action; a Badge gives a compact status or label.</p>
+              <p>Single purpose elements with consistent styling and behavior. Buttons express actions, Badges show status, and Cards hold content.</p>
               <a href="/?path=/story/atoms-button--primary" target="_top">Browse atoms <Icon name="ArrowUpRight" size={14} /></a>
             </div>
             <div class="level-example atom-example" aria-label="Button and badge examples">
-              <Badge color="primary" variant="subtle">New</Badge>
-              <Button>Continue</Button>
+              <Card as="article" padding="sm"><Badge color="neutral" variant="subtle">New</Badge><p>Workspace ready</p><Button size="sm">Continue</Button></Card>
             </div>
           </article>
 
@@ -60,11 +46,11 @@
             <div class="level-copy">
               <span class="number">02 / Pattern</span>
               <h3>Molecules</h3>
-              <p>Small combinations that solve a recurring task. FeatureCard brings a label, heading, and explanation into one reusable unit.</p>
-              <a href="/?path=/story/molecules-featurecard--with-eyebrow" target="_top">Browse molecules <Icon name="ArrowUpRight" size={14} /></a>
+              <p>Small combinations that solve a recurring task. Autocomplete combines a search field with suggestions and selection.</p>
+              <a href="/?path=/story/molecules-autocomplete--playground" target="_top">Browse molecules <Icon name="ArrowUpRight" size={14} /></a>
             </div>
             <div class="level-example card-example">
-              <FeatureCard eyebrow="In focus" title="Make the next step clear" description="Show the detail that helps someone move forward." />
+              <Autocomplete data={['Closer', 'Financer', 'Investor', 'Mender', 'Seeker', 'Thinklab']} placeholder="Find a product" />
             </div>
           </article>
 
@@ -72,11 +58,11 @@
             <div class="level-copy">
               <span class="number">03 / Section</span>
               <h3>Organisms</h3>
-              <p>Larger sections that arrange smaller components into a complete experience. FeatureGrid gives several cards a heading, context, and responsive layout.</p>
-              <a href="/?path=/story/organisms-featuregrid--three-features" target="_top">Browse organisms <Icon name="ArrowUpRight" size={14} /></a>
+              <p>Larger sections bring components together around a product workflow. Publish one here when a section becomes a shared pattern.</p>
+
             </div>
             <div class="level-example grid-example">
-              <FeatureGrid heading="A clearer way forward" features={examples} />
+              <div class="product-preview"><h4>Workspace overview</h4><div class="preview-grid"><Card as="article" padding="sm"><span>Active projects</span><strong>12</strong></Card><Card as="article" padding="sm"><span>Needs attention</span><strong>3</strong></Card></div></div>
             </div>
           </article>
         </div>
@@ -134,12 +120,15 @@ import { Button } from '@bayesforce/ui';</code></pre>
   .level-copy a { display: inline-flex; gap: 0.5rem; margin-top: 0.5rem; color: var(--bf-graphite); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
   .level-copy a:hover { text-decoration: underline; }
   .level-example { min-width: 0; display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 1.5rem; border-left: 1px solid var(--bf-border-gray); background: var(--bf-surface-ivory); }
-  .card-example :global(.bf-feature-card) { width: min(100%, 350px); min-height: 0; }
-  .grid-example :global(.bf-feature-grid) { width: 100%; max-width: 530px; gap: 1rem; }
-  .grid-example :global(.bf-feature-grid h2) { font-size: 1.25rem; }
-  .grid-example :global(.bf-feature-card) { min-height: 0; padding: 1rem; gap: 0.6rem; }
-  .grid-example :global(.bf-feature-card h3) { font-size: 1rem; }
-  .grid-example :global(.bf-feature-card p) { font-size: 0.8rem; }
+  .atom-example :global(.bf-card) { display: grid; justify-items: start; gap: .8rem; width: min(100%, 260px); }
+  .atom-example :global(.bf-card p) { margin: 0; font-size: .9rem; font-weight: 650; }
+  .card-example :global(.bf-autocomplete) { width: min(100%, 350px); }
+  .product-preview { width: 100%; max-width: 500px; padding: 1.25rem; border: 1px solid var(--bf-border-gray); background: white; }
+  .product-preview h4 { margin: 0 0 1rem; font-size: 1.05rem; }
+  .preview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  .preview-grid :global(.bf-card) { display: grid; gap: .5rem; }
+  .preview-grid span { color: var(--bf-slate-gray); font-size: .7rem; }
+  .preview-grid strong { font-size: 1.5rem; }
   .use { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; padding: 3rem; background: var(--bf-graphite); color: white; }
   .use p:not(.eyebrow) { max-width: 55ch; margin: 1rem 0 0; color: #c4c7c8; font-size: 0.9rem; line-height: 1.65; }
   .use pre { min-width: 0; overflow-x: auto; margin: 0; padding: 1.5rem; border: 1px solid #515356; border-radius: 0.25rem; color: #f6f5f2; font: 0.8rem/1.9 ui-monospace, SFMono-Regular, Consolas, monospace; }
