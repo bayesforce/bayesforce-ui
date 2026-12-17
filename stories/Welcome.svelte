@@ -1,6 +1,5 @@
 <script lang="ts">
   import { Badge, Button, FeatureCard, FeatureGrid } from '../src/lib';
-  import wordmark from './assets/bayesforce-wordmark.svg';
 
   const examples = [
     {
@@ -19,7 +18,7 @@
 <div class="welcome">
   <div class="shell">
     <header class="masthead">
-      <div class="identity"><img src={wordmark} alt="Bayesforce" /><span class="slash">/</span><span>UI</span></div>
+      <div class="identity"><img src="/brand/bayesforce-wordmark.svg" alt="Bayesforce" /><span class="slash">/</span><span>UI</span></div>
       <span class="package-name">@bayesforce/ui</span>
     </header>
 
