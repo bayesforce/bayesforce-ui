@@ -41,7 +41,6 @@
     "svelte": "^5.0.0"
   },
   "devDependencies": {
-    "@storybook/addon-docs": "11.0.7",
     "@storybook/sveltekit": "11.0.7",
     "@sveltejs/kit": "3.5.3",
     "@sveltejs/package": "3.0.3",

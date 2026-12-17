@@ -4,8 +4,7 @@
 
   const { Story } = defineMeta({
     title: 'Molecules/FeatureCard',
-    component: FeatureCard,
-    tags: ['autodocs']
+    component: FeatureCard
   });
 </script>
 

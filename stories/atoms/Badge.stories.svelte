@@ -5,7 +5,6 @@
   const { Story } = defineMeta({
     title: 'Atoms/Badge',
     component: Badge,
-    tags: ['autodocs'],
     argTypes: {
       tone: { control: 'select', options: ['neutral', 'accent'] }
     }

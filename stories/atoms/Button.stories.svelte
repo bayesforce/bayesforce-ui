@@ -5,7 +5,6 @@
   const { Story } = defineMeta({
     title: 'Atoms/Button',
     component: Button,
-    tags: ['autodocs'],
     argTypes: {
       variant: { control: 'select', options: ['primary', 'secondary', 'text'] }
     }

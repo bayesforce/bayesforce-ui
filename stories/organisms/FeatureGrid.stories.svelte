@@ -4,8 +4,7 @@
 
   const { Story } = defineMeta({
     title: 'Organisms/FeatureGrid',
-    component: FeatureGrid,
-    tags: ['autodocs']
+    component: FeatureGrid
   });
 </script>
 
