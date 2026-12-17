@@ -5,6 +5,11 @@ import './preview.css';
 const preview: Preview = {
   parameters: {
     layout: 'padded',
+    options: {
+      storySort: {
+        order: ['Welcome', 'Atoms', 'Molecules', 'Organisms']
+      }
+    },
     backgrounds: {
       options: {
         warm: { name: 'Warm white', value: '#faf9f6' },
