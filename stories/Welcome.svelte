@@ -51,7 +51,7 @@
               <a href="/?path=/story/atoms-button--primary" target="_top">Browse atoms <span aria-hidden="true">↗</span></a>
             </div>
             <div class="level-example atom-example" aria-label="Button and badge examples">
-              <Badge color="primary" variant="outline">New</Badge>
+              <Badge color="primary" variant="subtle">New</Badge>
               <Button>Continue</Button>
             </div>
           </article>
@@ -100,7 +100,7 @@ import { Button } from '@bayesforce/ui';</code></pre>
 <style>
   .welcome {
     min-height: 100vh;
-    background: var(--bf-warm-white, #faf9f6);
+    background: var(--bf-warm-white, #fdfdfc);
     color: var(--bf-graphite, #202124);
     font-family: var(--bf-font-body, sans-serif);
   }
@@ -112,15 +112,15 @@ import { Button } from '@bayesforce/ui';</code></pre>
   .identity > span:last-child, .slash, .package-name { color: var(--bf-slate-gray); }
   .package-name { font-size: 0.8rem; font-weight: 600; }
   .intro { padding: clamp(4.5rem, 9vw, 8rem) 0 clamp(4rem, 8vw, 7rem); max-width: 960px; }
-  .eyebrow, .number { margin: 0; color: var(--bf-accent-text); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; }
+  .eyebrow, .number { margin: 0; color: var(--bf-graphite); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; }
   h1, h2, h3, p { margin-top: 0; }
   h1 { margin: 1.4rem 0 1.6rem; font-size: clamp(2.8rem, 6.2vw, 5.7rem); line-height: 1.04; letter-spacing: -0.055em; font-weight: 700; }
   .period { color: var(--bf-signal-red); }
   .lead { max-width: 680px; color: var(--bf-slate-gray); font-size: clamp(1rem, 1.7vw, 1.2rem); line-height: 1.7; }
   .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 2rem; }
   .intro-actions > span { color: var(--bf-slate-gray); font-size: 0.8rem; }
-  .primary-link { display: inline-flex; align-items: center; gap: 1.5rem; padding: 0.85rem 1.15rem; background: var(--bf-signal-red); color: white; border-radius: 0.25rem; font-size: 0.9rem; font-weight: 700; text-decoration: none; }
-  .primary-link:hover { background: var(--bf-accent-text); }
+  .primary-link { display: inline-flex; align-items: center; gap: 1.5rem; padding: 0.85rem 1.15rem; background: var(--bf-graphite); color: white; border-radius: 0.25rem; font-size: 0.9rem; font-weight: 700; text-decoration: none; }
+  .primary-link:hover { background: var(--bf-graphite-hover); }
   a:focus-visible { outline: 2px solid var(--bf-graphite); outline-offset: 3px; }
   .levels { padding-bottom: 5rem; }
   .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 2rem; }
@@ -131,7 +131,7 @@ import { Button } from '@bayesforce/ui';</code></pre>
   .level-copy { padding: clamp(1.5rem, 3vw, 2.5rem); }
   .level-copy h3 { margin: 0.75rem 0; font-size: 1.65rem; letter-spacing: -0.035em; }
   .level-copy p { max-width: 40ch; color: var(--bf-slate-gray); font-size: 0.9rem; line-height: 1.65; }
-  .level-copy a { display: inline-flex; gap: 0.5rem; margin-top: 0.5rem; color: var(--bf-accent-text); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+  .level-copy a { display: inline-flex; gap: 0.5rem; margin-top: 0.5rem; color: var(--bf-graphite); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
   .level-copy a:hover { text-decoration: underline; }
   .level-example { min-width: 0; display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 1.5rem; border-left: 1px solid var(--bf-border-gray); background: var(--bf-surface-ivory); }
   .card-example :global(.bf-feature-card) { width: min(100%, 350px); min-height: 0; }

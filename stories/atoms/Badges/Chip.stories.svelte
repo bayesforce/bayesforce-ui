@@ -5,7 +5,7 @@
   const { Story } = defineMeta({
     title: 'Atoms/Badges/Chip', component: Chip,
     argTypes: {
-      color: { control: 'select', options: ['primary', 'success', 'warning', 'danger', 'info', 'neutral'] },
+      color: { control: 'select', options: ['primary', 'accent', 'success', 'warning', 'danger', 'info', 'neutral'] },
       variant: { control: 'select', options: ['subtle', 'solid', 'outline'] },
       shape: { control: 'select', options: ['rounded', 'pill'] },
       size: { control: 'select', options: ['sm', 'md', 'lg'] },

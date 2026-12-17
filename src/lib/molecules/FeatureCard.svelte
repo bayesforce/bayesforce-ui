@@ -15,7 +15,7 @@
 </script>
 
 <article class={`bf-feature-card ${className}`}>
-  {#if eyebrow}<Badge color="primary" variant="outline">{eyebrow}</Badge>{/if}
+  {#if eyebrow}<Badge color="primary" variant="subtle">{eyebrow}</Badge>{/if}
   <h3>{title}</h3>
   <p>{description}</p>
 </article>
@@ -28,9 +28,9 @@
     gap: 1rem;
     min-height: 13rem;
     padding: clamp(1.5rem, 3vw, 2rem);
-    border: 1px solid var(--bf-border-gray, #e2e1dd);
+    border: 1px solid var(--bf-border-gray, #e7e7e4);
     border-radius: 0.375rem;
-    background: var(--bf-warm-white, #faf9f6);
+    background: #fff;
     color: var(--bf-graphite, #202124);
     font-family: var(--bf-font-body, sans-serif);
   }

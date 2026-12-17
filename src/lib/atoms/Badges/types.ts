@@ -1,4 +1,4 @@
-export type BadgeColor = 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
+export type BadgeColor = 'primary' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
 export type BadgeVariant = 'subtle' | 'solid' | 'outline';
 export type BadgeSize = 'sm' | 'md' | 'lg';
 export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';

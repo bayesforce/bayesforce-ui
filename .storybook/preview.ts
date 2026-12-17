@@ -12,7 +12,7 @@ const preview: Preview = {
     },
     backgrounds: {
       options: {
-        warm: { name: 'Warm white', value: '#faf9f6' },
+        warm: { name: 'Soft white', value: '#fdfdfc' },
         white: { name: 'White', value: '#ffffff' }
       }
     }

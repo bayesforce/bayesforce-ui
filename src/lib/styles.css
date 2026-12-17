@@ -5,9 +5,10 @@
   --bf-signal-red: #e52329;
   --bf-accent-text: #c51b21;
   --bf-graphite: #202124;
-  --bf-warm-white: #faf9f6;
+  --bf-graphite-hover: #35373a;
+  --bf-warm-white: #fdfdfc;
   --bf-slate-gray: #62666c;
-  --bf-border-gray: #e2e1dd;
-  --bf-surface-ivory: #f0efeb;
+  --bf-border-gray: #e7e7e4;
+  --bf-surface-ivory: #f6f6f4;
   --bf-font-body: 'DM Sans Variable', sans-serif;
 }
