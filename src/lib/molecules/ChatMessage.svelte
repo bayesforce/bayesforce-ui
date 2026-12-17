@@ -3,7 +3,6 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import Avatar from '../atoms/Avatar.svelte';
   import Button from '../atoms/Button.svelte';
-  import Chip from '../atoms/Chip.svelte';
   import Icon from '../atoms/Icon.svelte';
 
   export type ChatUser = { name: string; avatar?: string; role?: string };
@@ -68,7 +67,7 @@
     {#if !isOwn && showUserName && user}
       <div class={`bf-chat-message-header ${classNames.header ?? ''}`}>
         <span class="bf-chat-message-author">{user.name}</span>
-        {#if user.role}<Chip size="sm" shape="pill" color="neutral">{user.role}</Chip>{/if}
+        {#if user.role}<span class="bf-chat-message-role">· {user.role}</span>{/if}
       </div>
     {/if}
 
@@ -113,6 +112,7 @@
   .bf-chat-message--own .bf-chat-message-content { align-items: flex-end; }
   .bf-chat-message-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; min-height: 1.5rem; padding-left: 0.35rem; }
   .bf-chat-message-author { font-size: 0.78rem; font-weight: 700; }
+  .bf-chat-message-role { color: #747a77; font-size: 0.72rem; font-weight: 450; }
   .bf-chat-message-bubble { min-width: 0; padding: 0.7rem 0.85rem; border: 1px solid #e5e7e5; border-radius: 15px 15px 15px 4px; background: white; box-shadow: 0 1px 3px rgb(32 33 36 / 4%); }
   .bf-chat-message--own .bf-chat-message-bubble { border-color: #dfe3e0; border-radius: 15px 15px 4px 15px; background: #f1f3f1; }
   .bf-chat-message--selected .bf-chat-message-bubble { border-color: #8e9c94; box-shadow: 0 0 0 2px rgb(48 52 56 / 8%); }
