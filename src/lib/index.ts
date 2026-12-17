@@ -1,4 +1,5 @@
 export { default as Button } from './atoms/Button.svelte';
+export type { ButtonVariant, ButtonSize } from './atoms/Button.svelte';
 export { default as Avatar } from './atoms/Avatar.svelte';
 export { default as AvatarsGroup } from './atoms/AvatarsGroup.svelte';
 export { default as Badge } from './atoms/Badge.svelte';
