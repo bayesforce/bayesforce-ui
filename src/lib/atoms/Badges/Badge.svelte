@@ -9,12 +9,13 @@
   let {
     children, color = 'primary', variant = 'subtle', size = 'md', dot = false,
     pulse = false, count, overflowCount = 99, showZero = false,
-    placement = 'top-right', offset, prefixIcon, class: className = '', classNames = {},
+    placement = 'top-right', offset, prefixIcon, prefix, class: className = '', classNames = {},
     ...attributes
   }: HTMLAttributes<HTMLSpanElement> & {
     children?: Snippet; color?: BadgeColor; variant?: BadgeVariant; size?: BadgeSize;
     dot?: boolean; pulse?: boolean; count?: number; overflowCount?: number; showZero?: boolean;
     placement?: Placement; offset?: [number | string, number | string]; prefixIcon?: BadgeIconName;
+    prefix?: Snippet;
     classNames?: Slots;
   } = $props();
 
@@ -34,8 +35,8 @@
       style={wrapper ? inlineOffset : undefined}
       aria-label={wrapper && dot ? 'New notification' : wrapper && hasCount ? `${displayCount} notifications` : undefined}>
       {#if dot && !wrapper}<span class={`bf-badge-dot ${classNames.dot ?? ''}`} aria-hidden="true"></span>{/if}
-      {#if prefixIcon && !wrapper}<span class={classNames.icon ?? ''}><LeadIcon name={prefixIcon} size={size === 'sm' ? 12 : size === 'lg' ? 16 : 14} /></span>{/if}
-      {#if !dot && hasCount}<span class={classNames.label ?? ''}>{displayCount}</span>
+      {#if !wrapper && (prefix || prefixIcon)}<span class={classNames.icon ?? ''}>{#if prefix}{@render prefix()}{:else if prefixIcon}<LeadIcon name={prefixIcon} size={size === 'sm' ? 12 : size === 'lg' ? 16 : 14} />{/if}</span>{/if}
+      {#if hasCount && !(wrapper && dot)}<span class={classNames.label ?? ''}>{displayCount}</span>
       {:else if !wrapper && children}<span class={classNames.label ?? ''}>{@render children()}</span>{/if}
     </span>
   {/if}

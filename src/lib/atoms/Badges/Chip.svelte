@@ -6,11 +6,11 @@
 
   type Slots = { root?: string; avatar?: string; icon?: string; label?: string; removeButton?: string };
   let {
-    children, avatar, prefixIcon, color = 'primary', variant = 'subtle', shape = 'rounded',
+    children, avatar, prefix, prefixIcon, color = 'primary', variant = 'subtle', shape = 'rounded',
     size = 'md', selected = false, removable = false, disabled = false, onclick, onRemove,
     removeLabel, class: className = '', classNames = {}, ...attributes
   }: Omit<HTMLAttributes<HTMLSpanElement>, 'onclick'> & {
-    children: Snippet; avatar?: Snippet; prefixIcon?: BadgeIconName; color?: BadgeColor;
+    children: Snippet; avatar?: Snippet; prefix?: Snippet; prefixIcon?: BadgeIconName; color?: BadgeColor;
     variant?: BadgeVariant; shape?: 'rounded' | 'pill'; size?: BadgeSize;
     selected?: boolean; removable?: boolean; disabled?: boolean;
     onclick?: (event: MouseEvent) => void; onRemove?: (event: MouseEvent) => void;
@@ -20,7 +20,7 @@
 
 {#snippet content()}
   {#if avatar}<span class={`bf-chip-avatar ${classNames.avatar ?? ''}`}>{@render avatar()}</span>{/if}
-  {#if prefixIcon}<span class={`bf-chip-icon ${classNames.icon ?? ''}`}><LeadIcon name={prefixIcon} size={size === 'sm' ? 12 : size === 'lg' ? 16 : 14} /></span>{/if}
+  {#if prefix || prefixIcon}<span class={`bf-chip-icon ${classNames.icon ?? ''}`}>{#if prefix}{@render prefix()}{:else if prefixIcon}<LeadIcon name={prefixIcon} size={size === 'sm' ? 12 : size === 'lg' ? 16 : 14} />{/if}</span>{/if}
   <span class={classNames.label ?? ''}>{@render children()}</span>
 {/snippet}
 
