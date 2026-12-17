@@ -9,6 +9,8 @@ export type { IconSize } from './atoms/Icon.svelte';
 export { ICON_CATALOGUE, ICON_CATEGORIES } from './atoms/iconCatalogue.js';
 export type { IconName, IconCategory, IconGlyph } from './atoms/iconCatalogue.js';
 export type { AvatarSize, AvatarStatus, BadgeColor, BadgeVariant, BadgeSize, BadgeIconName } from './atoms/types.js';
+export { default as CodeDisplay } from './molecules/CodeDisplay.svelte';
+export type { CodeDisplayVariant, CodeLineHighlight, HighlightColor } from './molecules/CodeDisplay.svelte';
 export { default as ChatMessage } from './molecules/ChatMessage.svelte';
 export type { ChatUser } from './molecules/ChatMessage.svelte';
 export { default as FeatureCard } from './molecules/FeatureCard.svelte';
