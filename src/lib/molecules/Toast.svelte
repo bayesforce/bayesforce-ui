@@ -4,7 +4,7 @@
   import type { IconName } from '../atoms/iconCatalogue.js';
   export type ToastItem = {
     id: string; title?: string; description: string;
-    variant?: 'info' | 'success' | 'warning' | 'danger';
+    variant?: 'info' | 'success' | 'warning' | 'error' | 'danger';
     duration?: number | false; icon?: IconName;
     action?: { label: string; onClick: () => void };
   };
@@ -25,11 +25,11 @@
   onDestroy(() => { for (const timer of timers.values()) clearTimeout(timer); timers.clear(); });
   function iconFor(item: ToastItem): IconName {
     if (item.icon) return item.icon;
-    return item.variant === 'success' ? 'CheckCircle' : item.variant === 'warning' ? 'AlertCircle' : item.variant === 'danger' ? 'Alert' : 'InfoCircle';
+    return item.variant === 'success' ? 'CheckCircle' : item.variant === 'warning' ? 'AlertCircle' : item.variant === 'error' || item.variant === 'danger' ? 'Alert' : 'InfoCircle';
   }
 </script>
 <div class={`bf-toasts bf-toasts--${position} ${className}`} aria-live="polite" aria-relevant="additions text">
-  {#each items as item (item.id)}<div class={`bf-toast bf-toast--${item.variant ?? 'info'}`} role={item.variant === 'danger' ? 'alert' : 'status'}>
+  {#each items as item (item.id)}<div class={`bf-toast bf-toast--${item.variant ?? 'info'}`} role={item.variant === 'error' || item.variant === 'danger' ? 'alert' : 'status'}>
     <span class="bf-toast__icon"><Icon name={iconFor(item)} size="sm" /></span>
     <div class="bf-toast__body">{#if item.title}<strong>{item.title}</strong>{/if}<p>{item.description}</p>{#if item.action}<button type="button" class="bf-toast__action" onclick={() => { item.action?.onClick(); dismiss(item.id); }}>{item.action.label}</button>{/if}</div>
     <button type="button" class="bf-toast__dismiss" aria-label={`Dismiss ${item.title ?? 'notification'}`} onclick={() => dismiss(item.id)}><Icon name="Close" size="sm" /></button>

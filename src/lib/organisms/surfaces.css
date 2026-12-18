@@ -198,9 +198,9 @@
   left: 18px;
   bottom: 18px;
 }
-.bf-toast{display:flex;align-items:flex-start;gap:11px;width:min(340px,calc(100vw - 36px));box-sizing:border-box;padding:14px;border:1px solid #e1e8e2;border-radius:10px;background:#fff;box-shadow:0 12px 34px #17201a20;pointer-events:auto;animation:bf-toast-in .18s ease-out}@keyframes bf-toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.bf-toast__icon{display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:7px;background:#e9eff0;color:#477081}.bf-toast--success .bf-toast__icon{background:#e8f3eb;color:#2f8052}.bf-toast--warning .bf-toast__icon{background:#fbf1df;color:#a4762f}.bf-toast--danger .bf-toast__icon{background:#f9ebe9;color:#b84d47}
-.bf-toast__body{flex:1;min-width:0}.bf-toast strong{font-size:12px;color:#27322a}.bf-toast p{font-size:11px;line-height:1.45;color:#667168;margin:4px 0 0}.bf-toast__body>p:first-child{margin-top:4px}.bf-toast__action{margin-top:8px;padding:0;border:0;background:none;color:#315f4a;font-size:11px;font-weight:700;cursor:pointer}.bf-toast__dismiss{border:0;background:none;color:#536158;cursor:pointer;align-self:start;padding:3px}
+.bf-toast{display:flex;align-items:flex-start;gap:11px;width:min(340px,calc(100vw - 36px));box-sizing:border-box;padding:14px;border:1px solid var(--bf-alert-border);border-left:3px solid var(--bf-alert-color);border-radius:10px;background:var(--bf-alert-bg);box-shadow:0 12px 34px #17201a18;pointer-events:auto;animation:bf-toast-in .18s ease-out}@keyframes bf-toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.bf-toast__icon{display:grid;place-items:center;flex:none;width:27px;height:27px;border:1px solid var(--bf-alert-border);border-radius:7px;background:#ffffffa8;color:var(--bf-alert-color)}
+.bf-toast__body{flex:1;min-width:0}.bf-toast strong{font-size:12px;color:var(--bf-alert-color)}.bf-toast p{font-size:11px;line-height:1.45;color:#4e5a52;margin:4px 0 0}.bf-toast__body>p:first-child{margin-top:4px}.bf-toast__action{margin-top:8px;padding:0;border:0;background:none;color:var(--bf-alert-color);font-size:11px;font-weight:700;cursor:pointer}.bf-toast__dismiss{border:0;border-radius:5px;background:none;color:var(--bf-alert-color);cursor:pointer;align-self:start;padding:3px}.bf-toast__dismiss:hover{background:#ffffffb3}.bf-toast__dismiss:focus-visible,.bf-toast__action:focus-visible{outline:2px solid var(--bf-alert-color);outline-offset:2px}
 .bf-ribbon {
   display: block;
   border: 1px solid #e0e5e0;
