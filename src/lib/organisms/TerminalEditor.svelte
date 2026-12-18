@@ -113,7 +113,7 @@
     <button type="button" aria-label="Clear terminal" title="Clear terminal" onclick={() => lines = []}><Icon name="Delete" size="sm" /></button>
   </header>
 
-  <div bind:this={viewport} class="bf-terminal__viewport" onpointerup={focusInput}>
+  <div bind:this={viewport} class="bf-terminal__viewport" role="region" aria-label="Terminal session" onpointerup={focusInput}>
     <div class="bf-terminal__log" role="log" aria-live="polite" aria-label="Terminal output">
       {#if welcomeMessage}<p class="bf-terminal__welcome">{welcomeMessage}</p>{/if}
       {#each lines as line (line.id)}

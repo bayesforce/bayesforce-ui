@@ -122,6 +122,31 @@ test('accordion keeps independent panels open and labels their content', async (
   await expect(page.getByRole('button', { name: 'Archived workspace' })).toBeDisabled();
 });
 
+test('terminal waits for command output before showing the next prompt', async ({ page }) => {
+  await story(page, 'organisms-terminaleditor--bash-session');
+  const command = page.getByRole('textbox', { name: 'Terminal command' });
+  await command.fill('hello');
+  await command.press('Enter');
+  await expect(page.locator('.bf-terminal__line--input').last()).toContainText('hello');
+  await expect(command).toHaveCount(0);
+  await expect(page.locator('.bf-terminal__line--error').last()).toHaveText('bash: hello: command not found');
+  await expect(command).toBeVisible();
+  await expect(command).toBeFocused();
+});
+
+test('collapsed sidebar removes submenu space and opens its flyout', async ({ page }) => {
+  await story(page, 'organisms-sidebar--workspace-shell');
+  await page.getByRole('button', { name: 'Collapse sidebar' }).click();
+  await expect(page.locator('.bf-sidebar__sublist')).toHaveCount(0);
+  const projects = page.getByRole('button', { name: 'Projects', exact: true });
+  await projects.hover();
+  const flyout = page.getByRole('dialog', { name: 'Projects' });
+  await expect(flyout).toBeVisible();
+  await flyout.getByRole('button', { name: 'Archive' }).click();
+  await expect(page.locator('main h2')).toHaveText('Archive');
+  await expect(page.locator('.bf-sidebar')).toHaveClass(/bf-sidebar--collapsed/);
+});
+
 test('checkbox cards toggle from the whole label and keyboard', async ({ page }) => {
   await story(page, 'molecules-checkboxgroup--card-choices');
   const push = page.getByRole('checkbox', { name: /Push notifications/ });

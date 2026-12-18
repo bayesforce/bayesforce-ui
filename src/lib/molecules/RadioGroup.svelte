@@ -43,7 +43,7 @@
       {@const unavailable = disabled || !!option.disabled}
       {#if variant === 'card'}
         <label class={`bf-choice-group__item bf-choice-group__card ${selected ? 'bf-choice-group__item--selected' : ''} ${unavailable ? 'bf-choice-group__item--disabled' : ''} ${classNames.item ?? ''} ${classNames.card ?? ''}`}>
-          <input type="radio" name={name ?? groupId} value={option.value} checked={selected} disabled={unavailable} aria-invalid={!!error} aria-describedby={hasMessage ? messageId : undefined} onchange={() => change(option)} />
+          <input type="radio" name={name ?? groupId} value={option.value} checked={selected} disabled={unavailable} aria-describedby={hasMessage ? messageId : undefined} onchange={() => change(option)} />
           <span class="bf-choice-group__card-copy">
             <span class={`bf-choice-group__card-title ${classNames.title ?? ''}`}>
               {#if option.icon}<span class="bf-choice-group__icon"><Icon name={option.icon} size="sm" /></span>{/if}
@@ -54,7 +54,7 @@
         </label>
       {:else}
         <div class={`bf-choice-group__item ${unavailable ? 'bf-choice-group__item--disabled' : ''} ${classNames.item ?? ''}`}>
-          <Radio name={name ?? groupId} value={option.value} label={option.label} checked={selected} disabled={unavailable} aria-invalid={!!error} aria-describedby={hasMessage ? messageId : undefined} onCheckedChange={() => change(option)} />
+          <Radio name={name ?? groupId} value={option.value} label={option.label} checked={selected} disabled={unavailable} aria-describedby={hasMessage ? messageId : undefined} onCheckedChange={() => change(option)} />
           {#if option.description}<small class={`bf-choice-group__description ${classNames.description ?? ''}`}>{option.description}</small>{/if}
         </div>
       {/if}

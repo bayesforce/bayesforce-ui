@@ -84,7 +84,7 @@
           <h2 id="use-title">Bring the system into your app</h2>
           <p>Import the stylesheet once, then use the components you need. Types, variants, and interactive examples are available throughout this studio.</p>
         </div>
-        <pre tabindex="0"><code>import '@bayesforce/ui/styles.css';
+        <pre role="region" aria-label="Import example" tabindex="0"><code>import '@bayesforce/ui/styles.css';
 import &#123; Button &#125; from '@bayesforce/ui';</code></pre>
       </section>
     </main>

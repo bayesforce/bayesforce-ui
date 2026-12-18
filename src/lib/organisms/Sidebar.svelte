@@ -11,7 +11,9 @@
     header?: Snippet<[boolean]>; footer?: Snippet<[boolean]>; class?: string; classNames?: SidebarClassNames; ariaLabel?: string;
   } = $props();
   let groups = $derived(sidebarGroups(items));
-  let expandedIds = $state<string[]>(activeAncestors(sidebarGroups(items), activeId));
+  // Expansion is initialized from the active route, then remains user controlled.
+  function initialExpandedIds() { return activeAncestors(sidebarGroups(items), activeId); }
+  let expandedIds = $state<string[]>(initialExpandedIds());
   let lastActiveId = $state(activeId);
   $effect(() => {
     if (activeId === lastActiveId) return;
