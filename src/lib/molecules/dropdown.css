@@ -1,0 +1,154 @@
+.bf-dropdown__trigger {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.bf-dropdown__overlay {
+  position: fixed;
+  z-index: 1100;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 240px;
+  max-width: min(360px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: visible;
+  padding: 6px;
+  border: 1px solid #e2e4e1;
+  border-radius: 11px;
+  background: #fff;
+  color: var(--bf-graphite);
+  box-shadow: 0 16px 48px #2021241c, 0 3px 10px #2021240b;
+  font: 13px/1.4 var(--bf-font-body);
+  animation: bf-dropdown-enter 140ms ease-out;
+}
+
+.bf-dropdown__overlay--submenu {
+  z-index: 1101;
+  min-width: 210px;
+}
+
+.bf-dropdown__menu {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.bf-dropdown__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 37px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font: 550 13px/1.35 var(--bf-font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.bf-dropdown__item > .bf-icon {
+  flex: none;
+  color: #66706b;
+}
+
+.bf-dropdown__item:hover:not(:disabled),
+.bf-dropdown__item--active:not(:disabled),
+.bf-dropdown__item:focus-visible:not(:disabled) {
+  outline: 0;
+  background: #f2f3f1;
+  color: var(--bf-graphite);
+}
+
+.bf-dropdown__item--selected:not(:disabled) {
+  background: #f5f6f4;
+  font-weight: 700;
+}
+
+.bf-dropdown__item--danger:not(:disabled) {
+  color: #ad444c;
+}
+
+.bf-dropdown__item--danger:hover:not(:disabled),
+.bf-dropdown__item--danger:focus-visible:not(:disabled),
+.bf-dropdown__item--danger.bf-dropdown__item--active:not(:disabled) {
+  background: #fbf2f2;
+  color: #a33b43;
+}
+
+.bf-dropdown__item--danger > .bf-icon { color: inherit; }
+.bf-dropdown__item:disabled { opacity: .42; cursor: not-allowed; }
+.bf-dropdown__item:disabled > .bf-icon { color: inherit; }
+
+.bf-dropdown__label { min-width: 0; flex: 1; }
+.bf-dropdown__label--truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bf-dropdown__shortcut {
+  flex: none;
+  margin-left: 14px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: #f5f6f4;
+  color:#536158;
+  font: 500 11px/1.2 var(--bf-font-body);
+}
+
+.bf-dropdown__divider {
+  height: 1px;
+  margin: 5px 4px;
+  background: var(--bf-border-gray);
+}
+
+.bf-dropdown__group {
+  padding: 8px 10px 5px;
+  color:#536158;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .095em;
+  text-transform: uppercase;
+}
+
+.bf-dropdown__header,
+.bf-dropdown__footer {
+  padding: 10px 11px;
+  color: var(--bf-slate-gray);
+  font-size: 12px;
+}
+.bf-dropdown__header { margin-bottom: 5px; border-bottom: 1px solid var(--bf-border-gray); }
+.bf-dropdown__footer { margin-top: 5px; border-top: 1px solid var(--bf-border-gray); }
+
+.bf-dropdown__arrow {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #e2e4e1;
+  background: #fff;
+  transform: rotate(45deg);
+}
+.bf-dropdown__arrow--bottomLeft,
+.bf-dropdown__arrow--bottomRight { top: -6px; left: var(--bf-arrow-x); border-right: 0; border-bottom: 0; }
+.bf-dropdown__arrow--topLeft,
+.bf-dropdown__arrow--topRight { bottom: -6px; left: var(--bf-arrow-x); border-left: 0; border-top: 0; }
+.bf-dropdown__arrow--rightTop,
+.bf-dropdown__arrow--rightBottom { left: -6px; top: var(--bf-arrow-y); border-right: 0; border-top: 0; }
+.bf-dropdown__arrow--leftTop,
+.bf-dropdown__arrow--leftBottom { right: -6px; top: var(--bf-arrow-y); border-left: 0; border-bottom: 0; }
+
+@keyframes bf-dropdown-enter {
+  from { opacity: 0; transform: translateY(-3px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bf-dropdown__overlay { animation: none; }
+  .bf-dropdown__item { transition: none; }
+}

@@ -1,0 +1,13 @@
+/* Shared state colors. Components keep their structure and sizing in their own styles. */
+[data-bf-color='primary'] { --bf-item-ink: #303438; --bf-item-base: #303438; --bf-item-soft: #f3f4f3; --bf-item-line: #dfe2e0; }
+[data-bf-color='accent']  { --bf-item-ink: #b4232b; --bf-item-base: #d83038; --bf-item-soft: #fdf1f1; --bf-item-line: #eecfd1; }
+[data-bf-color='success'] { --bf-item-ink: #2c6548; --bf-item-base: #347955; --bf-item-soft: #f1f7f3; --bf-item-line: #d2e5d8; }
+[data-bf-color='warning'] { --bf-item-ink: #8b642a; --bf-item-base: #a77936; --bf-item-soft: #faf6ee; --bf-item-line: #ebddc3; }
+[data-bf-color='danger']  { --bf-item-ink: #a43a42; --bf-item-base: #bf4d55; --bf-item-soft: #fcf2f2; --bf-item-line: #ecd3d5; }
+[data-bf-color='info']    { --bf-item-ink: #3a6385; --bf-item-base: #4b7699; --bf-item-soft: #f1f6fa; --bf-item-line: #d4e2ed; }
+[data-bf-color='neutral'] { --bf-item-ink: #555b60; --bf-item-base: #62686d; --bf-item-soft: #f6f6f4; --bf-item-line: #e2e3e0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bf-badge[data-pulse='true'],
+  .bf-chip { animation: none !important; transition: none !important; }
+}

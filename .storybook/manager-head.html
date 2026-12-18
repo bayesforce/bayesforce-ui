@@ -1,0 +1,34 @@
+<meta name="theme-color" content="#fdfdfc" />
+<style>
+  @font-face {
+    font-family: 'DM Sans Variable';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');
+  }
+
+  a[title='Bayesforce UI Studio'] {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+
+  a[title='Bayesforce UI Studio'] img {
+    max-width: 8.75rem;
+    max-height: 1.75rem;
+    object-fit: contain;
+    object-position: left;
+  }
+
+  a[title='Bayesforce UI Studio']::after {
+    content: 'UI STUDIO';
+    color: #62666c;
+    font: 700 0.62rem/1.2 'DM Sans Variable', sans-serif;
+    letter-spacing: 0.16em;
+  }
+</style>
+<script>
+  document.title = 'Bayesforce UI Studio';
+</script>

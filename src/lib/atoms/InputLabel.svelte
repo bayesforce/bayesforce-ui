@@ -1,0 +1,2 @@
+<script lang="ts">import type { Snippet } from 'svelte';import type { HTMLLabelAttributes } from 'svelte/elements';let { children, htmlFor, required = false, class: className = '', ...attributes }: HTMLLabelAttributes & { children: Snippet; htmlFor?: string; required?: boolean } = $props();</script>
+<label {...attributes} for={htmlFor} class={`bf-field-label ${className}`}>{@render children()}{#if required}<span class="bf-field-required" aria-hidden="true">*</span>{/if}</label>
