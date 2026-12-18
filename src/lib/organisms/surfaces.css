@@ -216,21 +216,33 @@
 .bf-ribbon__top {
   display: flex;
   justify-content: space-between;
+  min-width: 0;
   border-bottom: 1px solid #e8ece8;
   padding: 0 8px;
 }
 .bf-ribbon__top [role="tablist"] {
   display: flex;
   gap: 4px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c9d0c9 transparent;
 }
 .bf-ribbon__top button {
+  flex: none;
   border: 0;
   background: none;
   padding: 10px 13px;
   cursor: pointer;
   color: #667068;
   font: inherit;
+  white-space: nowrap;
 }
+.bf-ribbon__top button:hover:not(:disabled) { color: #27352d; background: #f5f7f5; }
+.bf-ribbon__top button:focus-visible,.bf-ribbon__actions button:focus-visible { outline: 2px solid #384e40; outline-offset: -2px; }
 .bf-ribbon__top [aria-selected="true"] {
   color: #27352d;
   border-bottom: 2px solid #384e40;
@@ -252,10 +264,15 @@
   display: flex;
   gap: 0;
   padding: 12px;
-  overflow: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c9d0c9 transparent;
 }
 .bf-ribbon__group {
   display: grid;
+  flex: none;
   align-content: space-between;
   gap: 7px;
   padding: 0 12px;
@@ -287,10 +304,16 @@
   color: #37413a;
   font: inherit;
 }
-.bf-ribbon__actions button:hover,
+.bf-ribbon__actions button:hover:not(:disabled),
 .bf-ribbon__actions [aria-pressed="true"] {
   background: #edf2ed;
 }
+.bf-ribbon__actions button[data-variant="primary"] { background: #303b33; color: #fff; font-weight: 650; }
+.bf-ribbon__actions button[data-variant="primary"]:hover:not(:disabled) { background: #445349; }
+.bf-ribbon__actions button[data-variant="quiet"] { color: #67736a; }
+.bf-ribbon__actions button[data-variant="quiet"]:hover:not(:disabled) { background: #f2f4f1; color: #27302b; }
+.bf-ribbon__actions button[data-variant="danger"] { color: #a0474d; }
+.bf-ribbon__actions button[data-variant="danger"]:hover:not(:disabled) { background: #fbefef; }
 .bf-ribbon__actions button:disabled {
   opacity: 0.4;
   cursor: default;

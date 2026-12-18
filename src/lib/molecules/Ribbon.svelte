@@ -9,6 +9,7 @@
     active?: boolean;
     shortcut?: string;
     badge?: string;
+    variant?: "default" | "primary" | "quiet" | "danger";
     onClick?: () => void;
   };
   export type RibbonGroup = {
@@ -72,10 +73,10 @@
           ? enabled.length - 1
           : (index + (e.key === "ArrowRight" ? 1 : -1) + enabled.length) %
             enabled.length;
-    select(enabled[next]);
-    (e.currentTarget as HTMLElement)
-      .querySelectorAll<HTMLButtonElement>("[role=tab]")
-      [next]?.focus();
+    const nextTab = enabled[next];
+    select(nextTab);
+    [...(e.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>("[role=tab]")]
+      .find((button) => button.id === `${id}-${nextTab.id}`)?.focus();
   }
   function action(item: RibbonAction) {
     if (item.disabled) return;
@@ -97,7 +98,7 @@
           role="tab"
           id={`${id}-${tab.id}`}
           aria-selected={current?.id === tab.id}
-          aria-controls={`${id}-panel`}
+          aria-controls={!collapsed && current?.id === tab.id ? `${id}-panel` : undefined}
           disabled={tab.disabled}
           tabindex={current?.id === tab.id ? 0 : -1}
           onclick={() => select(tab)}
@@ -126,7 +127,8 @@
                 title={item.shortcut
                   ? `${item.label} (${item.shortcut})`
                   : item.label}
-                aria-pressed={item.active || undefined}
+                aria-pressed={item.active}
+                data-variant={item.variant ?? "default"}
                 disabled={item.disabled}
                 onclick={() => action(item)}
                 >{#if item.icon}<Icon name={item.icon} size="sm" />{/if}<span
