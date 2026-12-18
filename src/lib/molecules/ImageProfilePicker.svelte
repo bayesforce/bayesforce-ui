@@ -18,6 +18,7 @@
   let cropOpen = $state(false);
   let cropReady = $state(false);
   let zoom = $state(1);
+  let sourceImage = $state<HTMLImageElement | null>(null);
   let localError = $state('');
   let id = $props.id();
   let preview = $derived(typeof value === 'string' ? value : fileUrl);
@@ -30,24 +31,30 @@
     return () => URL.revokeObjectURL(url);
   });
   $effect(() => {
-    if (!cropOpen || !rawUrl || !canvas) return;
+    if (!cropOpen || !rawUrl) { sourceImage = null; return; }
     let cancelled = false;
     const image = new Image();
     image.onload = () => {
-      if (cancelled || !canvas) return;
-      const context = canvas.getContext('2d');
-      if (!context) return;
-      const size = 320;
-      canvas.width = size; canvas.height = size;
-      const scale = Math.max(size / image.width, size / image.height) * zoom;
-      const width = image.width * scale, height = image.height * scale;
-      context.clearRect(0, 0, size, size);
-      context.drawImage(image, (size - width) / 2, (size - height) / 2, width, height);
-      cropReady = true;
+      if (!cancelled) sourceImage = image;
     };
     image.onerror = () => { if (!cancelled) localError = 'Could not preview this image.'; };
     image.src = rawUrl;
     return () => { cancelled = true; };
+  });
+  $effect(() => {
+    const image = sourceImage;
+    const target = canvas;
+    const scaleFactor = zoom;
+    if (!cropOpen || !image || !target) return;
+    const context = target.getContext('2d');
+    if (!context) return;
+    const size = 320;
+    if (target.width !== size || target.height !== size) { target.width = size; target.height = size; }
+    const scale = Math.max(size / image.width, size / image.height) * scaleFactor;
+    const width = image.width * scale, height = image.height * scale;
+    context.clearRect(0, 0, size, size);
+    context.drawImage(image, (size - width) / 2, (size - height) / 2, width, height);
+    cropReady = true;
   });
   $effect(() => {
     if (!cropOpen) return;
@@ -70,11 +77,11 @@
     const file = target.files?.[0];
     if (file) {
       if (!file.type.startsWith('image/')) localError = 'Choose an image file.';
-      else { rawUrl = URL.createObjectURL(file); zoom = 1; cropReady = false; cropOpen = true; localError = ''; }
+      else { rawUrl = URL.createObjectURL(file); sourceImage = null; zoom = 1; cropReady = false; cropOpen = true; localError = ''; }
     }
     target.value = '';
   }
-  function cancel() { cropOpen = false; cropReady = false; if (rawUrl) URL.revokeObjectURL(rawUrl); rawUrl = null; }
+  function cancel() { cropOpen = false; cropReady = false; sourceImage = null; if (rawUrl) URL.revokeObjectURL(rawUrl); rawUrl = null; }
   function save() { if (!canvas || !cropReady) return; change(canvas.toDataURL('image/jpeg', .9)); cancel(); }
 </script>
 
