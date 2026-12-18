@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { tick } from 'svelte';
   import Icon from '../atoms/Icon.svelte';
   import SelectTrigger from '../atoms/SelectTrigger.svelte';
   import Calendar from './Calendar.svelte';
   import SelectOverlay from './SelectOverlay.svelte';
+  import TimeFields from './TimeFields.svelte';
   import { dateTimeLabel, type DateValue } from './dateMath.js';
   import type { SelectSize } from './selectTypes.js';
 
@@ -44,11 +44,11 @@
     <SelectOverlay anchor={root} id={popupId} role="dialog" ariaLabel="Choose a date" autoFocus onClose={close} class="bf-datepicker-overlay">
       <Calendar {range} {minDate} {maxDate} {value} onValueChange={change} amountOfMonths={range ? 2 : 1} size={size === 'lg' ? 'md' : size} />
       {#if withTime}
-        <div class="bf-datepicker__time"><Icon name="Clock" size="sm" />
+        <div class="bf-datepicker__time"><span class="bf-datepicker__time-heading"><Icon name="Clock" size="sm" /> Time</span>
           {#if Array.isArray(value)}
-            <label>Start <input type="time" value={timeValue(value[0])} disabled={!value[0]} onchange={(event) => updateTime(0, event.currentTarget.value)} /></label>
-            <label>End <input type="time" value={timeValue(value[1])} disabled={!value[1]} onchange={(event) => updateTime(1, event.currentTarget.value)} /></label>
-          {:else}<label>Time <input type="time" value={timeValue(value instanceof Date ? value : null)} disabled={!value} onchange={(event) => updateTime(0, event.currentTarget.value)} /></label>{/if}
+            <div class="bf-datepicker__time-slot"><span>Start</span><TimeFields value={timeValue(value[0])} format="24h" disabled={!value[0]} label="Start time" onValueChange={(next) => updateTime(0, next)} /></div>
+            <div class="bf-datepicker__time-slot"><span>End</span><TimeFields value={timeValue(value[1])} format="24h" disabled={!value[1]} label="End time" onValueChange={(next) => updateTime(1, next)} /></div>
+          {:else}<TimeFields value={timeValue(value instanceof Date ? value : null)} format="24h" disabled={!value} label="Time" onValueChange={(next) => updateTime(0, next)} />{/if}
         </div>
         <div class="bf-datepicker__footer"><button type="button" onclick={close}>Done</button></div>
       {/if}
