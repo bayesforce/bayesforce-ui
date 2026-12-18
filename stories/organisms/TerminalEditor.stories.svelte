@@ -13,7 +13,7 @@
 
   // Storybook simulates a shell. Consumers supply their own command handler.
   async function run(command: string) {
-    await new Promise((resolve) => setTimeout(resolve, 180));
+    await new Promise((resolve) => setTimeout(resolve, 500));
     const [name, ...arguments_] = command.split(/\s+/);
     if (name === 'clear') { lines = []; return; }
 

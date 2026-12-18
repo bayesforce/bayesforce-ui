@@ -21,8 +21,19 @@
   let cursor = $state(0);
   let draft = $state('');
   let busy = $state(false);
+  let resumeFocus = $state(false);
   let viewport = $state<HTMLElement>();
   let input = $state<HTMLInputElement>();
+
+  // The prompt can reappear after either the handler or an external processing
+  // state finishes. Restore focus only after the input has been rendered again.
+  $effect(() => {
+    if (!resumeFocus || busy || isProcessing || readOnly) return;
+    requestAnimationFrame(() => {
+      input?.focus();
+      resumeFocus = false;
+    });
+  });
 
   // Full Bash prompts get separate identity, directory, and prompt colors.
   // Short custom prompts such as "$" remain a single accessible text label.
@@ -46,6 +57,7 @@
     draft = '';
     command = '';
     busy = true;
+    resumeFocus = true;
     scrollToLatest();
 
     try { await onSubmit?.(text); }
@@ -55,7 +67,6 @@
     finally {
       busy = false;
       scrollToLatest();
-      requestAnimationFrame(() => input?.focus());
     }
   }
 
@@ -113,11 +124,10 @@
       {/each}
     </div>
 
-    {#if !readOnly}
+    {#if !readOnly && !busy && !isProcessing}
       <form class="bf-terminal__active-line" onsubmit={submit}>
         <label for={commandId}>{@render shellPrompt(prompt)}</label>
-        <input id={commandId} bind:this={input} bind:value={command} onkeydown={keys} oninput={(event) => { cursor = history.length; draft = event.currentTarget.value; }} aria-label="Terminal command" autocomplete="off" autocapitalize="off" spellcheck="false" disabled={busy || isProcessing} />
-        {#if busy || isProcessing}<span class="bf-terminal__busy" role="status">Running…</span>{/if}
+        <input id={commandId} bind:this={input} bind:value={command} onkeydown={keys} oninput={(event) => { cursor = history.length; draft = event.currentTarget.value; }} aria-label="Terminal command" autocomplete="off" autocapitalize="off" spellcheck="false" />
       </form>
     {/if}
   </div>

@@ -880,8 +880,6 @@
 .bf-terminal__active-line { margin-top: 1px; }
 .bf-terminal__active-line label { flex: none; cursor: text; }
 .bf-terminal__active-line input { flex: 1; min-width: 4ch; padding: 0; border: 0; outline: 0; background: transparent; color: var(--bf-terminal-text); caret-color: var(--bf-terminal-text); font: inherit; }
-.bf-terminal__active-line input:disabled { opacity: .58; }
-.bf-terminal__busy { flex: none; color: var(--bf-terminal-muted); font-size: 11px; }
 .bf-terminal--light {
   --bf-terminal-bg: #fbfcfb;
   --bf-terminal-chrome: #f1f4f1;
