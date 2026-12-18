@@ -52,5 +52,5 @@
     {/each}
   </nav>
   {#if footer}<div class={`bf-sidebar__footer ${classNames.footer ?? ''}`}>{@render footer(collapsed)}</div>{/if}
-  {#if collapsible}<button type="button" class={`bf-sidebar__collapse ${classNames.collapseButton ?? ''}`} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!collapsed} onclick={toggleCollapsed}><Icon name="PanelLeft" size="sm" /><span>{collapsed ? 'Expand' : 'Collapse'}</span></button>{/if}
+  {#if collapsible}<button type="button" class={`bf-sidebar__collapse ${classNames.collapseButton ?? ''}`} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!collapsed} onclick={toggleCollapsed}><Icon name="PanelLeft" size="sm" /><span class="bf-sidebar__collapse-label">{collapsed ? 'Expand' : 'Collapse'}</span></button>{/if}
 </aside>

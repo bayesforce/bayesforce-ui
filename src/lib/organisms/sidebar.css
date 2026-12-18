@@ -25,14 +25,17 @@
 .bf-sidebar--collapsed .bf-sidebar__header,.bf-sidebar--collapsed .bf-sidebar__footer { display: grid; place-items: center; padding-inline: 10px; }
 .bf-sidebar--collapsed .bf-sidebar__content { padding-inline: 8px; }
 .bf-sidebar--collapsed .bf-sidebar__group-label { height: 0; margin: 0; overflow: hidden; }
-.bf-sidebar--collapsed.bf-sidebar--preserve .bf-sidebar__group-label { height: auto; margin-bottom: 7px; overflow: visible; visibility: hidden; }
+.bf-sidebar--collapsed.bf-sidebar--preserve .bf-sidebar__group-label { position: relative; height: auto; margin-bottom: 7px; overflow: visible; color: transparent; }
+.bf-sidebar--collapsed.bf-sidebar--preserve .bf-sidebar__group-label::after { position: absolute; top: 50%; left: 50%; width: 16px; height: 2px; border-radius: 999px; background: #c6d0c7; content: ''; transform: translate(-50%,-50%); }
 .bf-sidebar--collapsed.bf-sidebar--preserve .bf-sidebar__sublist { visibility: hidden; pointer-events: none; }
 .bf-sidebar--collapsed .bf-sidebar__item { justify-content: center; padding-inline: 0; }
-.bf-sidebar--collapsed .bf-sidebar__label,.bf-sidebar--collapsed .bf-sidebar__badge,.bf-sidebar--collapsed .bf-sidebar__caret,.bf-sidebar--collapsed .bf-sidebar__collapse span { display: none; }
+.bf-sidebar--collapsed .bf-sidebar__label,.bf-sidebar--collapsed .bf-sidebar__badge,.bf-sidebar--collapsed .bf-sidebar__caret,.bf-sidebar--collapsed .bf-sidebar__collapse-label { display: none; }
 .bf-sidebar--collapsed .bf-sidebar__collapse { justify-content: center; padding-inline: 0; }
 .bf-sidebar--collapsed .bf-floating-trigger { display: flex; width: 100%; }
 .bf-sidebar--dark .bf-sidebar__header,.bf-sidebar--dark .bf-sidebar__footer,.bf-sidebar--dark .bf-sidebar__collapse { border-color: #383e40; }
 .bf-sidebar--dark .bf-sidebar__group-label { color:#aebbb2; }
+.bf-sidebar--dark.bf-sidebar--collapsed.bf-sidebar--preserve .bf-sidebar__group-label { color: transparent; }
+.bf-sidebar--dark.bf-sidebar--collapsed.bf-sidebar--preserve .bf-sidebar__group-label::after { background: #687a70; }
 .bf-sidebar--dark .bf-sidebar__item .bf-icon { color: #a9b5af; }
 .bf-sidebar--dark .bf-sidebar__item:hover:not(:disabled):not(.bf-sidebar__item--disabled),.bf-sidebar--dark .bf-sidebar__collapse:hover { background: #353b3d; color: #fff; }
 .bf-sidebar--dark .bf-sidebar__item--active { background: #404749; color: #fff; }
