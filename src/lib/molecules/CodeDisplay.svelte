@@ -19,7 +19,7 @@
     focusLines,
     lineAnnotations = {},
     startingLineNumber = 1,
-    wrapLines = false,
+    wrapLines = true,
     showLineNumbers = true,
     showCopy = true,
     showLanguageBadge = true,
@@ -59,6 +59,18 @@
   let focused = $derived(new Set(focusLines ?? []));
   let height = $derived(typeof maxHeight === 'number' ? `${maxHeight}px` : maxHeight);
 
+  // A visual continuation starts where the first code character of its source line starts.
+  // Tabs follow the same two-column stops used by the code block's CSS tab-size.
+  function indentationColumns(line: string): number {
+    let columns = 0;
+    for (const character of line) {
+      if (character === ' ') columns += 1;
+      else if (character === '\t') columns += 2 - (columns % 2);
+      else break;
+    }
+    return columns;
+  }
+
   async function copyCode() {
     try {
       await navigator.clipboard.writeText(code);
@@ -96,7 +108,7 @@
       <div class={`bf-code-display-line ${change ? `bf-code-display-line--${change}` : ''} ${highlight?.color ? `bf-code-display-line--${highlight.color}` : ''} ${focused.size && !focused.has(lineNumber) ? 'bf-code-display-line--dimmed' : ''}`} data-line-numbers={showLineNumbers}>
         {#if note}<div class={`bf-code-display-annotation ${classNames.annotation ?? ''}`} role="note"><Icon name="InfoCircle" size={14} />{note}</div>{/if}
         {#if showLineNumbers}<span class={`bf-code-display-gutter ${classNames.gutter ?? ''}`} aria-hidden="true">{change === 'add' ? '+' : change === 'remove' ? '−' : lineNumber}</span>{/if}
-        <code class={`bf-code-display-code ${classNames.code ?? ''}`}>{@html highlighted[index] ?? ''}</code>
+        <code class={`bf-code-display-code ${classNames.code ?? ''}`} style={`--bf-code-indent: ${indentationColumns(rawLine)}ch`}>{@html highlighted[index] ?? ''}</code>
       </div>
     {/each}
   </div>
@@ -125,8 +137,9 @@
   .bf-code-display-annotation { display: flex; grid-column: 1 / -1; align-items: flex-start; gap: 0.45rem; max-width: 100%; margin: 0.3rem 0.7rem; padding: 0.4rem 0.6rem; border: 1px solid var(--code-border); border-radius: 5px; background: var(--code-surface); color: var(--code-text); font: 500 0.75rem/1.45 var(--bf-font-body, sans-serif); white-space: normal; }
   .bf-code-display-gutter { min-width: 3.2rem; padding: 0 0.65rem; border-right: 1px solid var(--code-border); color: var(--code-muted); text-align: right; user-select: none; }
   .bf-code-display-code { display: block; padding: 0 0.85rem; color: inherit; font: inherit; white-space: pre; }
-  .bf-code-display--wrap .bf-code-display-line { width: 100%; }
-  .bf-code-display--wrap .bf-code-display-code { overflow-wrap: anywhere; white-space: pre-wrap; }
+  .bf-code-display--wrap .bf-code-display-body { overflow-x: hidden; }
+  .bf-code-display--wrap .bf-code-display-line { box-sizing: border-box; width: 100%; min-width: 0; }
+  .bf-code-display--wrap .bf-code-display-code { box-sizing: border-box; min-width: 0; padding-left: calc(0.85rem + var(--bf-code-indent)); text-indent: calc(0ch - var(--bf-code-indent)); overflow-wrap: anywhere; white-space: pre-wrap; tab-size: 2; }
   .bf-code-display :global(.hljs-keyword), .bf-code-display :global(.hljs-selector-tag) { color: #c5a3df; }
   .bf-code-display :global(.hljs-string), .bf-code-display :global(.hljs-attr) { color: #a8d8b1; }
   .bf-code-display :global(.hljs-number), .bf-code-display :global(.hljs-literal) { color: #e4ad7f; }

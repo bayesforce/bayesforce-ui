@@ -29,6 +29,10 @@ export async function loadPortfolio(investorId: string) {
   return position / total;
 }`;
 
+  const longLine = `export function describePosition(position: Position) {
+  return formatPosition(position.symbol, position.quantity, position.marketValue, { currency: position.currency, includeTimestamp: true, includeSource: true });
+}`;
+
   const { Story } = defineMeta({
     title: 'Molecules/CodeDisplay',
     component: CodeDisplay,
@@ -55,4 +59,6 @@ export async function loadPortfolio(investorId: string) {
 
 <Story name="Educational focus" asChild><div class="frame"><CodeDisplay code={educational} filename="src/portfolio/exposure.ts" language="typescript" variant="light" startingLineNumber={145} focusLines={[146, 147, 149]} highlightLines={[{ line: 146, color: 'yellow', note: 'Guard against division by zero before calculating exposure.' }, { line: 149, color: 'green', note: 'Return the position as a fraction of total portfolio value.' }]} /></div></Story>
 
-<style>.frame { max-width: 780px; padding: 1.5rem; }</style>
+<Story name="Wrapped long line" asChild><div class="narrow-frame"><CodeDisplay code={longLine} filename="src/portfolio/describe.ts" language="typescript" /></div></Story>
+
+<style>.frame { max-width: 780px; padding: 1.5rem; }.narrow-frame { max-width: 480px; padding: 1.5rem; }</style>
