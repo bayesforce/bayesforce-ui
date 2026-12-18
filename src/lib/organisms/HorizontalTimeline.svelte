@@ -1,0 +1,9 @@
+<script lang="ts">
+  import Icon from '../atoms/Icon.svelte'; import Badge from '../atoms/Badge.svelte';
+  import type { IconName } from '../atoms/iconCatalogue.js';
+  export type HorizontalTimelineItem = { id: string; title: string; description?: string; date?: string; timestamp?: string; status?: 'complete' | 'current' | 'upcoming' | 'error' | 'completed' | 'in_progress' | 'pending' | 'failed'; icon?: IconName; tag?: string };
+  let { items = [], selected = $bindable(''), onSelect, class: className = '' }: { items?: HorizontalTimelineItem[]; selected?: string; onSelect?: (item: HorizontalTimelineItem) => void; class?: string } = $props();
+  function choose(item: HorizontalTimelineItem) { selected = item.id; onSelect?.(item); }
+  function tone(status: HorizontalTimelineItem['status']) { return status === 'completed' || status === 'complete' ? 'complete' : status === 'in_progress' || status === 'current' ? 'current' : status === 'failed' || status === 'error' ? 'error' : 'upcoming'; }
+</script>
+<div class={`bf-horizontal-timeline ${className}`} role="list" aria-label="Timeline">{#each items as item, index (item.id)}<div role="listitem" class={`bf-horizontal-timeline__item bf-horizontal-timeline__item--${tone(item.status)}`}><button type="button" aria-current={selected === item.id ? 'step' : undefined} onclick={() => choose(item)}><span class="bf-horizontal-timeline__marker">{#if item.icon}<Icon name={item.icon} size="sm" />{:else if tone(item.status) === 'complete'}<Icon name="Check" size="xs" />{:else}{index + 1}{/if}</span><span class="bf-horizontal-timeline__content"><strong>{item.title}</strong>{#if item.timestamp || item.date}<small>{item.timestamp ?? item.date}</small>{/if}{#if item.description}<span>{item.description}</span>{/if}{#if item.tag}<Badge color={tone(item.status) === 'complete' ? 'success' : tone(item.status) === 'error' ? 'danger' : 'neutral'} size="sm">{item.tag}</Badge>{/if}</span></button></div>{/each}</div>

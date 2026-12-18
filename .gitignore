@@ -1,8 +1,11 @@
 node_modules/
 .svelte-kit/
 dist/
+storybook-static/
 *.tgz
 .env
 .env.*
 !.env.example
 .DS_Store
+playwright-report/
+test-results/

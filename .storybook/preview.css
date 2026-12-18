@@ -1,0 +1,8 @@
+body {
+  font-family: var(--bf-font-body, sans-serif);
+}
+
+/* Keep field playgrounds at a realistic form width. Their overlays remain portalled. */
+#storybook-root > .bf-select-root {
+  width: min(360px, 100%);
+}

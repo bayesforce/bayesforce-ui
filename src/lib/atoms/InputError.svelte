@@ -1,0 +1,2 @@
+<script lang="ts">import type { Snippet } from 'svelte';import type { HTMLAttributes } from 'svelte/elements';import Icon from './Icon.svelte';let { children, icon = true, class: className = '', ...attributes }: HTMLAttributes<HTMLDivElement> & { children: Snippet; icon?: boolean } = $props();</script>
+<div {...attributes} class={`bf-field-error ${className}`}>{#if icon}<Icon name="AlertCircle" size={14} />{/if}<span>{@render children()}</span></div>

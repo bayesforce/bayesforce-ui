@@ -1,12 +1,24 @@
-@import '@fontsource-variable/manrope/wght.css';
+@import '@fontsource-variable/dm-sans/wght.css';
+@import 'katex/dist/katex.min.css';
+@import './atoms/badges.css';
+@import './atoms/inputs.css';
+@import './atoms/loading.css';
+@import './atoms/typography.css';
+@import './molecules/molecules.css';
+@import './molecules/dropdown.css';
+@import './molecules/navigation.css';
+@import './organisms/sidebar.css';
+@import './molecules/selects.css';
+@import './organisms/surfaces.css';
 
 :root {
   --bf-signal-red: #e52329;
   --bf-accent-text: #c51b21;
   --bf-graphite: #202124;
-  --bf-warm-white: #faf9f6;
+  --bf-graphite-hover: #35373a;
+  --bf-warm-white: #fdfdfc;
   --bf-slate-gray: #62666c;
-  --bf-border-gray: #e2e1dd;
-  --bf-surface-ivory: #f0efeb;
-  --bf-font-body: 'Manrope Variable', sans-serif;
+  --bf-border-gray: #e7e7e4;
+  --bf-surface-ivory: #f6f6f4;
+  --bf-font-body: 'DM Sans Variable', sans-serif;
 }
