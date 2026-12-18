@@ -4,9 +4,9 @@
   import SidebarEntry from './SidebarItem.svelte';
   import type { SidebarClassNames, SidebarItem } from './sidebar.js';
 
-  let { item, depth = 0, activeId, collapsed, expandedIds, collapsedTooltips, classNames, onSelect, onToggle }: {
+  let { item, depth = 0, activeId, collapsed, expandedIds, collapsedTooltips, preserveCollapsedLayout, classNames, onSelect, onToggle }: {
     item: SidebarItem; depth?: number; activeId: string; collapsed: boolean; expandedIds: string[];
-    collapsedTooltips: boolean; classNames: SidebarClassNames; onSelect: (item: SidebarItem, event: MouseEvent) => void; onToggle: (item: SidebarItem) => void;
+    collapsedTooltips: boolean; preserveCollapsedLayout: boolean; classNames: SidebarClassNames; onSelect: (item: SidebarItem, event: MouseEvent) => void; onToggle: (item: SidebarItem) => void;
   } = $props();
   let hasChildren = $derived(!!item.items?.length);
   let expanded = $derived(expandedIds.includes(item.id));
@@ -29,16 +29,16 @@
     {#if item.href && !hasChildren}
       <a href={item.disabled ? undefined : item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener noreferrer' : undefined} aria-current={activeId === item.id ? 'page' : undefined} aria-disabled={item.disabled || undefined} class={`bf-sidebar__item ${depth ? classNames.subItem ?? '' : classNames.item ?? ''} ${activeId === item.id ? depth ? classNames.activeSubItem ?? '' : classNames.activeItem ?? '' : ''}`} class:bf-sidebar__item--active={activeId === item.id} class:bf-sidebar__item--disabled={item.disabled} style:--bf-sidebar-depth={depth} onclick={activate}>{@render content()}</a>
     {:else}
-      <button type="button" aria-current={activeId === item.id ? 'page' : undefined} aria-expanded={hasChildren ? expanded : undefined} disabled={item.disabled} class={`bf-sidebar__item ${depth ? classNames.subItem ?? '' : classNames.item ?? ''} ${activeId === item.id ? depth ? classNames.activeSubItem ?? '' : classNames.activeItem ?? '' : ''}`} class:bf-sidebar__item--active={activeId === item.id} style:--bf-sidebar-depth={depth} onclick={activate}>{@render content()}</button>
+      <button type="button" aria-current={activeId === item.id ? 'page' : undefined} aria-expanded={hasChildren ? !collapsed && expanded : undefined} disabled={item.disabled} class={`bf-sidebar__item ${depth ? classNames.subItem ?? '' : classNames.item ?? ''} ${activeId === item.id ? depth ? classNames.activeSubItem ?? '' : classNames.activeItem ?? '' : ''}`} class:bf-sidebar__item--active={activeId === item.id} style:--bf-sidebar-depth={depth} onclick={activate}>{@render content()}</button>
     {/if}
   {/snippet}
   {#if collapsed && collapsedTooltips && typeof item.label === 'string'}
     <Tooltip content={item.label} placement="right">{@render entry()}</Tooltip>
   {:else}{@render entry()}{/if}
-  {#if hasChildren && expanded && !collapsed}
-    <ul class="bf-sidebar__sublist">
+  {#if hasChildren && expanded && (!collapsed || preserveCollapsedLayout)}
+    <ul class="bf-sidebar__sublist" aria-hidden={collapsed} inert={collapsed}>
       {#each item.items ?? [] as child (child.id)}
-        <SidebarEntry item={child} depth={depth + 1} {activeId} {collapsed} {expandedIds} {collapsedTooltips} {classNames} {onSelect} {onToggle} />
+        <SidebarEntry item={child} depth={depth + 1} {activeId} {collapsed} {expandedIds} {collapsedTooltips} {preserveCollapsedLayout} {classNames} {onSelect} {onToggle} />
       {/each}
     </ul>
   {/if}

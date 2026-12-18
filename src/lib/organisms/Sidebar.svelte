@@ -4,15 +4,15 @@
   import SidebarEntry from './SidebarItem.svelte';
   import { activeAncestors, sidebarGroups, type SidebarClassNames, type SidebarGroup, type SidebarItem, type SidebarVariant } from './sidebar.js';
 
-  let { items, defaultActiveId = '', activeId = $bindable(defaultActiveId), onSelect, defaultCollapsed = false, collapsed = $bindable(defaultCollapsed), onCollapseChange, collapsible = true, collapsedTooltips = true, preserveCollapsedLayout = false, variant = 'default', width = 256, collapsedWidth = 68, header, footer, class: className = '', classNames = {}, ariaLabel = 'Primary navigation' }: {
+  let { items, defaultActiveId = '', activeId = $bindable(defaultActiveId), onSelect, defaultCollapsed = false, collapsed = $bindable(defaultCollapsed), onCollapseChange, collapsible = true, collapsedTooltips = true, preserveCollapsedLayout = true, variant = 'default', width = 256, collapsedWidth = 68, header, footer, class: className = '', classNames = {}, ariaLabel = 'Primary navigation' }: {
     items: SidebarGroup[] | SidebarItem[]; defaultActiveId?: string; activeId?: string; onSelect?: (id: string, item: SidebarItem) => void;
     defaultCollapsed?: boolean; collapsed?: boolean; onCollapseChange?: (collapsed: boolean) => void; collapsible?: boolean; collapsedTooltips?: boolean;
     preserveCollapsedLayout?: boolean; variant?: SidebarVariant; width?: number | string; collapsedWidth?: number | string;
     header?: Snippet<[boolean]>; footer?: Snippet<[boolean]>; class?: string; classNames?: SidebarClassNames; ariaLabel?: string;
   } = $props();
   let groups = $derived(sidebarGroups(items));
-  let expandedIds = $state<string[]>([]);
-  let lastActiveId = $state('');
+  let expandedIds = $state<string[]>(activeAncestors(sidebarGroups(items), activeId));
+  let lastActiveId = $state(activeId);
   $effect(() => {
     if (activeId === lastActiveId) return;
     expandedIds = [...new Set([...expandedIds, ...activeAncestors(groups, activeId)])];
@@ -45,7 +45,7 @@
         {#if group.title}<h2 class={`bf-sidebar__group-label ${classNames.groupLabel ?? ''}`}>{group.title}</h2>{/if}
         <ul class="bf-sidebar__list">
           {#each group.items as item (item.id)}
-            <SidebarEntry {item} {activeId} {collapsed} {expandedIds} {collapsedTooltips} {classNames} onSelect={select} onToggle={toggle} />
+            <SidebarEntry {item} {activeId} {collapsed} {expandedIds} {collapsedTooltips} {preserveCollapsedLayout} {classNames} onSelect={select} onToggle={toggle} />
           {/each}
         </ul>
       </section>
