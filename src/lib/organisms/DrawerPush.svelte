@@ -37,7 +37,7 @@
     if (!open || !root || !panel) return;
     const opener = document.activeElement;
     void tick().then(() => {
-      if (open) panel?.querySelector<HTMLElement>('.bf-drawer-push__header button')?.focus();
+      if (open) panel?.querySelector<HTMLElement>('.bf-drawer-push__header button')?.focus({ preventScroll: true });
     });
     const keydown = (event: KeyboardEvent) => {
       if (closeOnEscape && event.key === 'Escape' && !event.defaultPrevented && root?.contains(event.target as Node)) {
@@ -48,7 +48,7 @@
     document.addEventListener('keydown', keydown);
     return () => {
       document.removeEventListener('keydown', keydown);
-      if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
     };
   });
 </script>
