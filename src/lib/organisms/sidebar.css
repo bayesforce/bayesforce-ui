@@ -27,7 +27,6 @@
 .bf-sidebar--collapsed .bf-sidebar__group-label { height: 0; margin: 0; overflow: hidden; }
 .bf-sidebar--collapsed.bf-sidebar--preserve .bf-sidebar__group-label { position: relative; height: auto; margin-bottom: 7px; overflow: visible; color: transparent; }
 .bf-sidebar--collapsed.bf-sidebar--preserve .bf-sidebar__group-label::after { position: absolute; top: 50%; left: 50%; width: 16px; height: 2px; border-radius: 999px; background: #c6d0c7; content: ''; transform: translate(-50%,-50%); }
-.bf-sidebar--collapsed.bf-sidebar--preserve .bf-sidebar__sublist { visibility: hidden; pointer-events: none; }
 .bf-sidebar--collapsed .bf-sidebar__item { justify-content: center; padding-inline: 0; }
 .bf-sidebar--collapsed .bf-sidebar__label,.bf-sidebar--collapsed .bf-sidebar__badge,.bf-sidebar--collapsed .bf-sidebar__caret,.bf-sidebar--collapsed .bf-sidebar__collapse-label { display: none; }
 .bf-sidebar--collapsed .bf-sidebar__collapse { justify-content: center; padding-inline: 0; }
@@ -43,4 +42,10 @@
 .bf-sidebar--dark .bf-sidebar__badge { background: #41494a; color: #d5ddd8; }
 .bf-sidebar--dark .bf-sidebar__sublist { border-color: #424a48; }
 .bf-sidebar--dark .bf-sidebar__collapse { color: #a9b5af; }
+.bf-sidebar__flyout-list { display: grid; gap: 3px; min-width: 170px; margin: 0; padding: 0; list-style: none; }
+.bf-sidebar__flyout-item { display: flex; box-sizing: border-box; align-items: center; gap: 9px; width: 100%; min-height: 34px; padding: 7px 10px 7px calc(10px + var(--bf-flyout-depth) * 12px); border: 0; border-radius: 6px; background: transparent; color: #2e3d33; font: 600 12px var(--bf-font-body); text-align: left; text-decoration: none; cursor: pointer; }
+.bf-sidebar__flyout-item:hover:not(:disabled),.bf-sidebar__flyout-item:focus-visible { outline: 0; background: #f0f3ef; }
+.bf-sidebar__flyout-item--active { background: #e9eee9; color: #243b2b; }
+.bf-sidebar__flyout-item:disabled,.bf-sidebar__flyout-item[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.bf-sidebar__flyout-heading { display: block; padding: 9px 10px 4px calc(10px + var(--bf-flyout-depth) * 12px); color: #657368; font-size: 10px; font-weight: 750; letter-spacing: .05em; text-transform: uppercase; }
 @media(prefers-reduced-motion:reduce) { .bf-sidebar,.bf-sidebar__caret { transition: none; } }

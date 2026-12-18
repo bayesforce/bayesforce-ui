@@ -32,7 +32,7 @@
   });
 </script>
 
-<div class={`bf-floating-trigger ${className}`} bind:this={anchor} use:triggerAction={{ click: trigger === 'click' ? () => open = !open : undefined, enter: trigger === 'hover' ? show : undefined, leave: trigger === 'hover' ? scheduleClose : undefined, focus: trigger === 'hover' ? show : undefined, blur: trigger === 'hover' ? scheduleClose : undefined }}>
+<div class={`bf-floating-trigger ${className}`} bind:this={anchor} use:triggerAction={{ click: trigger === 'click' ? () => open = !open : show, enter: trigger === 'hover' ? show : undefined, leave: trigger === 'hover' ? scheduleClose : undefined, focus: trigger === 'hover' ? show : undefined, blur: trigger === 'hover' ? scheduleClose : undefined }}>
   {@render children()}
 </div>
 {#if open}

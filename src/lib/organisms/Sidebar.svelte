@@ -45,7 +45,7 @@
         {#if group.title}<h2 class={`bf-sidebar__group-label ${classNames.groupLabel ?? ''}`}>{group.title}</h2>{/if}
         <ul class="bf-sidebar__list">
           {#each group.items as item (item.id)}
-            <SidebarEntry {item} {activeId} {collapsed} {expandedIds} {collapsedTooltips} {preserveCollapsedLayout} {classNames} onSelect={select} onToggle={toggle} />
+            <SidebarEntry {item} {activeId} {collapsed} {expandedIds} {collapsedTooltips} {classNames} onSelect={select} onToggle={toggle} />
           {/each}
         </ul>
       </section>

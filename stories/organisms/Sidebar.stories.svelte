@@ -25,7 +25,7 @@
     {#snippet header(isCollapsed)}<strong class="brand">{isCollapsed ? 'B' : 'Bayesforce'} {#if !isCollapsed}<span>Studio</span>{/if}</strong>{/snippet}
     {#snippet footer(isCollapsed)}<div class="profile"><Avatar name="Sagar Udasi" size="sm" />{#if !isCollapsed}<span>Sagar Udasi</span>{/if}</div>{/snippet}
     <Sidebar {items} header={header} footer={footer} bind:activeId={active} bind:collapsed collapsible />
-    <main><h2>{active === 'active' ? 'Active projects' : active.charAt(0).toUpperCase() + active.slice(1)}</h2><p>The selected sidebar item drives the workspace content. Collapse the sidebar to see icon tooltips.</p></main>
+    <main><h2>{active === 'active' ? 'Active projects' : active.charAt(0).toUpperCase() + active.slice(1)}</h2><p>The selected sidebar item drives the workspace content. Collapse the sidebar to open Projects from its icon.</p></main>
   </div>
 </Story>
 <Story name="Dark studio" asChild><div class="shell"><Sidebar {items} defaultActiveId="reports" variant="dark" /><main><h2>Reports</h2><p>Dark navigation beside a light workspace canvas.</p></main></div></Story>
