@@ -1,39 +1,11 @@
 <script module lang="ts">
-  import { defineMeta } from "@storybook/sveltekit";
-  import JSONEditor from "../../src/lib/organisms/JSONEditor.svelte";
-
-  const { Story } = defineMeta({
-    title: "Organisms/JSONEditor",
-    component: JSONEditor,
-  });
+  import { defineMeta } from '@storybook/sveltekit';
+  import JSONEditor from '../../src/lib/organisms/JSONEditor.svelte';
+  const { Story } = defineMeta({ title: 'Organisms/JSONEditor', component: JSONEditor });
 </script>
-
 <script lang="ts">
-  let data = $state<unknown>({ name: "Bayesforce", active: true, count: 3 });
+  let data = $state<unknown>({ name: 'Bayesforce', active: true, settings: { theme: 'graphite', retries: 3 }, products: ['Closer', 'Mender', 'Seeker'], team: [{ name: 'Avery', role: 'Designer' }, { name: 'Maya', role: 'Engineer' }] });
 </script>
-
-<Story name="Structured data" asChild
-  ><div class="demo">
-    <JSONEditor bind:value={data} />
-    <p>Current value: {JSON.stringify(data)}</p>
-  </div></Story
->
-
-<style>
-  .demo {
-    max-width: 900px;
-    padding: 28px;
-    font-family: var(--bf-font-body);
-  }
-  .demo > button {
-    padding: 9px 14px;
-    border: 1px solid #cdd5ce;
-    border-radius: 7px;
-    background: #fff;
-    cursor: pointer;
-  }
-  .demo p {
-    color: #68736b;
-    font-size: 13px;
-  }
-</style>
+<Story name="Nested structure" asChild><div class="demo"><JSONEditor bind:value={data} label="Workspace configuration" /><p>Current value: {JSON.stringify(data)}</p></div></Story>
+<Story name="Raw JSON" args={{ value: { project: 'Atlas', flags: { activity: true, metrics: false } }, mode: 'raw', label: 'Raw configuration' }} />
+<style>.demo{max-width:800px;padding:24px;font-family:var(--bf-font-body)}.demo p{color:#728077;font-size:11px;overflow-wrap:anywhere}</style>

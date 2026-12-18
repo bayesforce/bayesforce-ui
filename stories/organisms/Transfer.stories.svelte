@@ -1,44 +1,5 @@
-<script module lang="ts">
-  import { defineMeta } from "@storybook/sveltekit";
-  import Transfer from "../../src/lib/organisms/Transfer.svelte";
-
-  const { Story } = defineMeta({
-    title: "Organisms/Transfer",
-    component: Transfer,
-  });
-</script>
-
-<script lang="ts">
-  let people = [
-    { id: "a", label: "Avery Chen" },
-    { id: "m", label: "Maya Rao" },
-    { id: "j", label: "Jordan Lee" },
-  ];
-  let selected = $state(["m"]);
-</script>
-
-<Story name="Assign people" asChild
-  ><div class="demo">
-    <Transfer items={people} bind:value={selected} />
-    <p>Selected: {selected.join(", ") || "None"}</p>
-  </div></Story
->
-
-<style>
-  .demo {
-    max-width: 900px;
-    padding: 28px;
-    font-family: var(--bf-font-body);
-  }
-  .demo > button {
-    padding: 9px 14px;
-    border: 1px solid #cdd5ce;
-    border-radius: 7px;
-    background: #fff;
-    cursor: pointer;
-  }
-  .demo p {
-    color: #68736b;
-    font-size: 13px;
-  }
-</style>
+<script module lang="ts">import { defineMeta } from '@storybook/sveltekit'; import Transfer from '../../src/lib/organisms/Transfer.svelte'; const { Story } = defineMeta({ title: 'Organisms/Transfer', component: Transfer });</script>
+<script lang="ts">let people = [{ id: 'a', label: 'Avery Chen', description: 'Product designer', tag: 'Design' }, { id: 'm', label: 'Maya Rao', description: 'Frontend engineer', tag: 'Engineering' }, { id: 'j', label: 'Jordan Lee', description: 'Product manager', tag: 'Product' }, { id: 's', label: 'Sam Rivera', description: 'Data analyst', tag: 'Analytics' }]; let selected = $state(['m']);</script>
+<Story name="Assign team" asChild><div class="demo"><h2>Project access</h2><p>Search, select, or drag people between lists.</p><Transfer items={people} bind:value={selected} sourceTitle="Team members" targetTitle="Assigned" /><p>{selected.length} assigned</p></div></Story>
+<Story name="Disabled transfer" args={{ items: people, value: ['m'], disabled: true }} />
+<style>.demo{max-width:760px;padding:24px;font-family:var(--bf-font-body)}.demo h2{font-size:19px;margin:0}.demo p{font-size:12px;color:#738078}</style>

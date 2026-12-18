@@ -1,43 +1,13 @@
 <script module lang="ts">
-  import { defineMeta } from "@storybook/sveltekit";
-  import CodeEditor from "../../src/lib/organisms/CodeEditor.svelte";
-
-  const { Story } = defineMeta({
-    title: "Organisms/CodeEditor",
-    component: CodeEditor,
-  });
+  import { defineMeta } from '@storybook/sveltekit';
+  import CodeEditor from '../../src/lib/organisms/CodeEditor.svelte';
+  const { Story } = defineMeta({ title: 'Organisms/CodeEditor', component: CodeEditor });
 </script>
-
 <script lang="ts">
-  let code = $state("const greet = (name: string) => `Hello, ${name}`;");
+  let code = $state('type Person = { name: string; role: string };\n\nconst greet = (person: Person) => {\n  return `Hello, ${person.name}`;\n};');
+  let language = $state('typescript');
 </script>
-
-<Story name="Code" asChild
-  ><div class="demo">
-    <CodeEditor
-      bind:value={code}
-      language="typescript"
-      label="Component source"
-    />
-    <p>{code.length} characters</p>
-  </div></Story
->
-
-<style>
-  .demo {
-    max-width: 900px;
-    padding: 28px;
-    font-family: var(--bf-font-body);
-  }
-  .demo > button {
-    padding: 9px 14px;
-    border: 1px solid #cdd5ce;
-    border-radius: 7px;
-    background: #fff;
-    cursor: pointer;
-  }
-  .demo p {
-    color: #68736b;
-    font-size: 13px;
-  }
-</style>
+<Story name="IDE workspace" asChild><div class="demo"><CodeEditor bind:value={code} bind:language label="Component source" /><p>{code.length} characters · {language}</p></div></Story>
+<Story name="Light JSON editor" args={{ value: '{\n  "name": "Bayesforce",\n  "active": true\n}', language: 'json', variant: 'light', label: 'Configuration' }} />
+<Story name="Read only preview" args={{ value: 'SELECT name, status\nFROM projects\nWHERE status = \'active\';', language: 'sql', readOnly: true, showLanguageSelect: false, showStatusFooter: false, label: 'Query preview' }} />
+<style>.demo{max-width:850px;padding:24px;font-family:var(--bf-font-body)}.demo p{font-size:11px;color:#718078}</style>

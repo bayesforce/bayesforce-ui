@@ -1,43 +1,5 @@
-<script module lang="ts">
-  import { defineMeta } from "@storybook/sveltekit";
-  import SortableList from "../../src/lib/organisms/SortableList.svelte";
-
-  const { Story } = defineMeta({
-    title: "Organisms/SortableList",
-    component: SortableList,
-  });
-</script>
-
-<script lang="ts">
-  let items = $state([
-    { id: "1", label: "Research", description: "Gather requirements" },
-    { id: "2", label: "Design", description: "Explore directions" },
-    { id: "3", label: "Build", description: "Implement the result" },
-  ]);
-</script>
-
-<Story name="Reorder tasks" asChild
-  ><div class="demo">
-    <SortableList bind:items />
-    <p>Drag a row or use its arrow buttons.</p>
-  </div></Story
->
-
-<style>
-  .demo {
-    max-width: 900px;
-    padding: 28px;
-    font-family: var(--bf-font-body);
-  }
-  .demo > button {
-    padding: 9px 14px;
-    border: 1px solid #cdd5ce;
-    border-radius: 7px;
-    background: #fff;
-    cursor: pointer;
-  }
-  .demo p {
-    color: #68736b;
-    font-size: 13px;
-  }
-</style>
+<script module lang="ts">import { defineMeta } from '@storybook/sveltekit'; import SortableList from '../../src/lib/organisms/SortableList.svelte'; const { Story } = defineMeta({ title: 'Organisms/SortableList', component: SortableList });</script>
+<script lang="ts">let items = $state([{ id:'1', label:'Review product design tokens', description:'Confirm palette and typography', priority:'high' as const },{ id:'2', label:'Build activity table', description:'Add row actions and sorting', priority:'high' as const },{ id:'3', label:'Check keyboard navigation', description:'Audit focus order', priority:'medium' as const },{ id:'4', label:'Prepare launch notes', description:'Summarize what changed', priority:'low' as const }]);</script>
+<Story name="Prioritized tasks" asChild><div class="demo"><SortableList bind:items removable /><p>Current order: {items.map((item) => item.id).join(' → ')}</p></div></Story>
+<Story name="Disabled sorting" args={{ items, disabled: true }} />
+<style>.demo{max-width:650px;padding:24px;font-family:var(--bf-font-body)}.demo p{font-size:11px;color:#728076}</style>

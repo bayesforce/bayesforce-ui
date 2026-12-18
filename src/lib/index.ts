@@ -135,6 +135,7 @@ export { default as Transfer } from './organisms/Transfer.svelte';
 export { default as UserCards } from './organisms/UserCards.svelte';
 export { default as UserDisplayItemList } from './organisms/UserDisplayItemList.svelte';
 export { default as VideoPlayer } from './organisms/VideoPlayer.svelte';
+export type { VideoCaption } from './organisms/VideoPlayer.svelte';
 export { default as Modal } from './organisms/Modal.svelte';
 export { default as Spotlight } from './organisms/Spotlight.svelte';
 export { default as Table } from './organisms/Table.svelte';

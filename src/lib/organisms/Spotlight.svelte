@@ -1,11 +1,13 @@
 <script lang="ts">
   import Icon from "../atoms/Icon.svelte";
+  import type { IconName } from "../atoms/iconCatalogue.js";
   export type SpotlightAction = {
     id: string;
     title: string;
     description?: string;
     group?: string;
     keywords?: string[];
+    icon?: IconName; shortcut?: string; badge?: string;
     onSelect?: () => void;
   };
   let {
@@ -24,6 +26,7 @@
   let dialog: HTMLDialogElement;
   let input: HTMLInputElement;
   let query = $state("");
+  let listId = $props.id();
   let active = $state(0);
   let results = $derived(
     actions.filter((a) =>
@@ -95,18 +98,21 @@
         oninput={() => (active = 0)}
         onkeydown={keys}
         aria-label="Search commands"
+        aria-controls={listId}
+        aria-activedescendant={results[active] ? `${listId}-${results[active].id}` : undefined}
       /><kbd>Esc</kbd></label
     >
-    <div role="listbox" aria-label="Commands">
+    <div role="listbox" id={listId} aria-label="Commands">
       {#each results as action, index (action.id)}<button
           type="button"
           role="option"
           aria-selected={index === active}
+          id={`${listId}-${action.id}`}
           onmouseenter={() => (active = index)}
           onclick={() => choose(action)}
-          ><strong>{action.title}</strong>{#if action.description}<small
+          >{#if action.icon}<span class="bf-spotlight__icon"><Icon name={action.icon} size="sm" /></span>{/if}<span class="bf-spotlight__body"><strong>{action.title}</strong>{#if action.description}<small
               >{action.description}</small
-            >{/if}{#if action.group}<em>{action.group}</em>{/if}</button
+            >{/if}</span>{#if action.badge}<span class="bf-spotlight__badge">{action.badge}</span>{/if}{#if action.shortcut}<kbd>{action.shortcut}</kbd>{/if}{#if action.group}<em>{action.group}</em>{/if}</button
         >{:else}<p class="bf-spotlight__empty">No matching commands</p>{/each}
     </div>
   </div>
