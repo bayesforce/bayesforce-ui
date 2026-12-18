@@ -111,7 +111,7 @@
 .bf-drawer header button,.bf-drawer-push__header button { display: grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; border-radius: 7px; }
 .bf-drawer header button:hover,.bf-drawer-push__header button:hover { background: #f1f3f0; color: var(--bf-graphite); }
 .bf-drawer header button:focus-visible,.bf-drawer-push__header button:focus-visible { outline: 2px solid var(--bf-graphite); outline-offset: 2px; }
-.bf-drawer-push { position: relative; isolation: isolate; container-type: inline-size; display: flex; width: 100%; min-height: 360px; overflow: hidden; background: #fff; color: var(--bf-graphite, #252525); font-family: var(--bf-font-body, DM Sans, sans-serif); }
+.bf-drawer-push { position: relative; isolation: isolate; container-type: inline-size; display: flex; width: 100%; height: 100%; min-height: 360px; overflow: hidden; background: #fff; color: var(--bf-graphite, #252525); font-family: var(--bf-font-body, DM Sans, sans-serif); }
 .bf-drawer-push[data-side="left"] { flex-direction: row-reverse; }
 .bf-drawer-push__page { flex: 1 1 auto; min-width: 0; }
 .bf-drawer-push__scrim { display: none; }

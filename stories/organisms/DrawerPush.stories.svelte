@@ -42,8 +42,8 @@
   </div>
 </Story>
 <style>
-  .narrow-demo { width:min(100%,390px);min-height:360px;border:1px solid #e4e8e6;border-radius:12px;overflow:hidden; }
-  .demo { width: min(100%, 1060px); min-height: 420px; border: 1px solid #e4e8e6; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 30px #2028200a; }
+  .narrow-demo { width:min(100%,390px);height:440px;border:1px solid #e4e8e6;border-radius:12px;overflow:hidden; }
+  .demo { width: min(100%, 1060px); height: 600px; border: 1px solid #e4e8e6; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 30px #2028200a; }
   .stage { padding: 36px; font-family: var(--bf-font-body); }
   .eyebrow,.section-title { display:flex;align-items:center;gap:7px;color:#66726e;font-size:11px;font-weight:800;letter-spacing:.08em; }
   h2 { margin:22px 0 8px;font-size:27px;letter-spacing:-.04em; }
