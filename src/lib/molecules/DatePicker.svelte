@@ -41,7 +41,7 @@
 <div bind:this={root} class={`bf-select-root ${className}`}>
   <SelectTrigger {display} placeholder={placeholder ?? (range ? 'Select date range' : withTime ? 'Select date and time' : 'Select date')} prefixIcon="Calendar" {label} {error} {helperText} {size} {disabled} {clearable} {open} {popupId} popupRole="dialog" onToggle={toggle} onClear={clear} onkeydown={(event) => { if (event.key === 'ArrowDown') { event.preventDefault(); open = true; } }} />
   {#if open && !disabled}
-    <SelectOverlay anchor={root} id={popupId} role="dialog" ariaLabel="Choose a date" autoFocus onClose={close} class="bf-datepicker-overlay">
+    <SelectOverlay anchor={root} id={popupId} role="dialog" ariaLabel="Choose a date" autoFocus onClose={close} class={`bf-datepicker-overlay ${range ? 'bf-datepicker-overlay--range' : 'bf-datepicker-overlay--single'}`}>
       <Calendar {range} {minDate} {maxDate} {value} onValueChange={change} amountOfMonths={range ? 2 : 1} size={size === 'lg' ? 'md' : size} />
       {#if withTime}
         <div class="bf-datepicker__time"><span class="bf-datepicker__time-heading"><Icon name="Clock" size="sm" /> Time</span>
