@@ -63,15 +63,15 @@ button.bf-stepper__head:focus-visible { outline: 2px solid var(--bf-graphite); o
 .bf-pager input { width: 50px; }
 .bf-pager__goto button { border-color: var(--bf-border-gray); color: var(--bf-graphite); }
 
-.bf-tree { display: grid; gap: 2px; color: var(--bf-graphite); font: 13px/1.3 var(--bf-font-body); }
-.bf-tree__row { display: flex; align-items: center; padding-left: calc(var(--bf-tree-depth) * 18px); }
-.bf-tree--lines .bf-tree__row { background: linear-gradient(90deg,transparent calc(var(--bf-tree-depth) * 18px - 10px),#e6e9e5 calc(var(--bf-tree-depth) * 18px - 10px),#e6e9e5 calc(var(--bf-tree-depth) * 18px - 9px),transparent calc(var(--bf-tree-depth) * 18px - 9px)); }
-.bf-tree__toggle { display: inline-grid; place-items: center; flex: none; width: 22px; height: 30px; padding: 0; border: 0; border-radius: 5px; background: transparent; color:#536158; cursor: pointer; }
+.bf-tree { display: grid; gap: 2px; color: var(--bf-graphite); font: 13px/1.35 var(--bf-font-body); }
+.bf-tree__row { display: flex; align-items: center; padding-left: calc(var(--bf-tree-depth) * 16px); }
+.bf-tree--lines .bf-tree__row { background: linear-gradient(90deg,transparent calc(var(--bf-tree-depth) * 16px - 9px),#e6e9e5 calc(var(--bf-tree-depth) * 16px - 9px),#e6e9e5 calc(var(--bf-tree-depth) * 16px - 8px),transparent calc(var(--bf-tree-depth) * 16px - 8px)); }
+.bf-tree__toggle { display: inline-grid; place-items: center; flex: none; width: 22px; height: 28px; padding: 0; border: 0; border-radius: 5px; background: transparent; color:#536158; cursor: pointer; }
 .bf-tree__toggle:hover:not(:disabled) { background: #f1f2f0; color: var(--bf-graphite); }
 .bf-tree__toggle--empty { cursor: default; }
 .bf-tree__toggle span { display: inline-flex; transition: transform 150ms ease; }
 .bf-tree__chevron--open { transform: rotate(90deg); }
-.bf-tree__item { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; min-height: 30px; padding: 5px 8px; border-radius: 6px; cursor: pointer; }
+.bf-tree__item { display: flex; box-sizing: border-box; align-items: center; gap: 7px; flex: 1; min-width: 0; min-height: 34px; padding: 3px 7px; border-radius: 6px; cursor: pointer; }
 .bf-tree__item:hover:not(.bf-tree__item--disabled),.bf-tree__item:focus-visible { outline: 0; background: #f3f4f2; }
 .bf-tree__item--selected { background: #ebecea; font-weight: 700; }
 .bf-tree__item--disabled { opacity: .42; cursor: not-allowed; }
