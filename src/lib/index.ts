@@ -70,6 +70,7 @@ export type { TypographySize, TypographyColor, TypographyFont, TypographyAlign, 
 export { default as CheckboxGroup } from './molecules/CheckboxGroup.svelte';
 export type { ChoiceOption, CheckboxGroupClassNames } from './molecules/CheckboxGroup.svelte';
 export { default as RadioGroup } from './molecules/RadioGroup.svelte';
+export type { RadioGroupClassNames } from './molecules/RadioGroup.svelte';
 export { default as Accordion } from './molecules/Accordion.svelte';
 export type { AccordionItem, AccordionClassNames } from './molecules/Accordion.svelte';
 export { default as Alert } from './molecules/Alert.svelte';
