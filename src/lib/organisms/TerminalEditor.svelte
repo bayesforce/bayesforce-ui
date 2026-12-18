@@ -1,44 +1,124 @@
 <script lang="ts">
   import Icon from '../atoms/Icon.svelte';
+
   export type TerminalLine = { id: string; text: string; kind?: 'input' | 'output' | 'error'; prompt?: string };
+
   let {
-    lines = $bindable<TerminalLine[]>([]), prompt = '$', welcomeMessage,
+    lines = $bindable<TerminalLine[]>([]), prompt = '$', title = 'bash', welcomeMessage,
     onSubmit, readOnly = false, isProcessing = false,
     variant = 'dark', minHeight = '300px', maxHeight,
     class: className = ''
   }: {
-    lines?: TerminalLine[]; prompt?: string; welcomeMessage?: string;
+    lines?: TerminalLine[]; prompt?: string; title?: string; welcomeMessage?: string;
     onSubmit?: (command: string) => void | Promise<void>;
     readOnly?: boolean; isProcessing?: boolean;
     variant?: 'dark' | 'light' | 'minimal'; minHeight?: string; maxHeight?: string; class?: string;
   } = $props();
+
   let commandId = $props.id();
   let command = $state('');
   let history = $state<string[]>([]);
   let cursor = $state(0);
+  let draft = $state('');
   let busy = $state(false);
-  let log = $state<HTMLElement>();
+  let viewport = $state<HTMLElement>();
   let input = $state<HTMLInputElement>();
+
+  // Full Bash prompts get separate identity, directory, and prompt colors.
+  // Short custom prompts such as "$" remain a single accessible text label.
+  function promptParts(value: string) {
+    const match = /^([^:]+:)(.*?)([#$])$/.exec(value);
+    return match ? { identity: match[1], directory: match[2], symbol: match[3] } : undefined;
+  }
+
+  function scrollToLatest() {
+    requestAnimationFrame(() => { if (viewport) viewport.scrollTop = viewport.scrollHeight; });
+  }
+
   async function submit(event: SubmitEvent) {
     event.preventDefault();
     const text = command.trim();
     if (!text || busy || isProcessing) return;
+
     lines = [...lines, { id: crypto.randomUUID(), text, prompt, kind: 'input' }];
-    history = [...history, text]; cursor = history.length; command = '';
+    history = [...history, text];
+    cursor = history.length;
+    draft = '';
+    command = '';
     busy = true;
+    scrollToLatest();
+
     try { await onSubmit?.(text); }
-    catch (error) { lines = [...lines, { id: crypto.randomUUID(), text: error instanceof Error ? error.message : 'Command failed', kind: 'error' }]; }
-    finally { busy = false; requestAnimationFrame(() => { if (log) log.scrollTop = log.scrollHeight; input?.focus(); }); }
+    catch (error) {
+      lines = [...lines, { id: crypto.randomUUID(), text: error instanceof Error ? error.message : 'Command failed', kind: 'error' }];
+    }
+    finally {
+      busy = false;
+      scrollToLatest();
+      requestAnimationFrame(() => input?.focus());
+    }
   }
+
   function keys(event: KeyboardEvent) {
-    if (event.key === 'ArrowUp') { event.preventDefault(); cursor = Math.max(0, cursor - 1); command = history[cursor] ?? ''; }
-    if (event.key === 'ArrowDown') { event.preventDefault(); cursor = Math.min(history.length, cursor + 1); command = history[cursor] ?? ''; }
-    if (event.key === 'l' && event.ctrlKey) { event.preventDefault(); lines = []; }
+    if (event.key === 'ArrowUp' && history.length) {
+      event.preventDefault();
+      if (cursor === history.length) draft = command;
+      cursor = Math.max(0, cursor - 1);
+      command = history[cursor];
+    } else if (event.key === 'ArrowDown' && history.length && cursor < history.length) {
+      event.preventDefault();
+      cursor = Math.min(history.length, cursor + 1);
+      command = cursor === history.length ? draft : history[cursor];
+    } else if (event.key.toLowerCase() === 'l' && event.ctrlKey) {
+      event.preventDefault();
+      lines = [];
+    }
   }
-  async function copy() { try { await navigator.clipboard.writeText(lines.map((line) => `${line.kind === 'input' ? `${line.prompt ?? prompt} ` : ''}${line.text}`).join('\n')); } catch { /* Clipboard may be unavailable in embeds. */ } }
+
+  function focusInput(event: PointerEvent) {
+    if (readOnly || busy || isProcessing || window.getSelection()?.toString()) return;
+    if ((event.target as HTMLElement).closest('button, input')) return;
+    input?.focus();
+  }
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(lines.map((line) => `${line.kind === 'input' ? `${line.prompt ?? prompt} ` : ''}${line.text}`).join('\n'));
+    } catch { /* Clipboard access can be unavailable in embedded previews. */ }
+  }
 </script>
+
+{#snippet shellPrompt(value: string)}
+  {@const parts = promptParts(value)}
+  <span class="bf-terminal__prompt">{#if parts}<span class="bf-terminal__identity">{parts.identity}</span><span class="bf-terminal__directory">{parts.directory}</span><span class="bf-terminal__symbol">{parts.symbol}</span>{:else}{value}{/if}</span>
+{/snippet}
+
 <div class={`bf-terminal bf-terminal--${variant} ${className}`} style={`--bf-terminal-min-height:${minHeight};${maxHeight ? `--bf-terminal-max-height:${maxHeight}` : ''}`}>
-  <header><div class="bf-terminal__lights" aria-hidden="true"><span></span><span></span><span></span></div><strong>Terminal</strong><span class="bf-terminal__spacer"></span><button type="button" aria-label="Copy terminal output" onclick={() => void copy()}><Icon name="Copy" size="sm" /></button><button type="button" aria-label="Clear terminal" onclick={() => lines = []}><Icon name="Delete" size="sm" /></button></header>
-  <div bind:this={log} class="bf-terminal__log" role="log" aria-live="polite">{#if welcomeMessage}<p class="bf-terminal__welcome">{welcomeMessage}</p>{/if}{#each lines as line (line.id)}<div class={`bf-terminal__line bf-terminal__line--${line.kind ?? 'output'}`}>{#if line.kind === 'input'}<span class="bf-terminal__prompt">{line.prompt ?? prompt} </span>{/if}{line.text}</div>{/each}</div>
-  {#if !readOnly}<form onsubmit={submit}><label for={commandId}>{prompt}</label><input id={commandId} bind:this={input} bind:value={command} onkeydown={keys} aria-label="Terminal command" autocomplete="off" spellcheck="false" disabled={busy || isProcessing} />{#if busy || isProcessing}<span class="bf-terminal__busy" role="status">Running…</span>{/if}</form>{/if}
+  <header class="bf-terminal__chrome">
+    <div class="bf-terminal__lights" aria-hidden="true"><span></span><span></span><span></span></div>
+    <span class="bf-terminal__title"><Icon name="Terminal" size="sm" />{title}</span>
+    <span class="bf-terminal__spacer"></span>
+    <button type="button" aria-label="Copy terminal output" title="Copy output" onclick={() => void copy()}><Icon name="Copy" size="sm" /></button>
+    <button type="button" aria-label="Clear terminal" title="Clear terminal" onclick={() => lines = []}><Icon name="Delete" size="sm" /></button>
+  </header>
+
+  <div bind:this={viewport} class="bf-terminal__viewport" onpointerup={focusInput}>
+    <div class="bf-terminal__log" role="log" aria-live="polite" aria-label="Terminal output">
+      {#if welcomeMessage}<p class="bf-terminal__welcome">{welcomeMessage}</p>{/if}
+      {#each lines as line (line.id)}
+        <div class={`bf-terminal__line bf-terminal__line--${line.kind ?? 'output'}`}>
+          {#if line.kind === 'input'}{@render shellPrompt(line.prompt ?? prompt)}{/if}
+          <span class="bf-terminal__line-text">{line.text}</span>
+        </div>
+      {/each}
+    </div>
+
+    {#if !readOnly}
+      <form class="bf-terminal__active-line" onsubmit={submit}>
+        <label for={commandId}>{@render shellPrompt(prompt)}</label>
+        <input id={commandId} bind:this={input} bind:value={command} onkeydown={keys} oninput={(event) => { cursor = history.length; draft = event.currentTarget.value; }} aria-label="Terminal command" autocomplete="off" autocapitalize="off" spellcheck="false" disabled={busy || isProcessing} />
+        {#if busy || isProcessing}<span class="bf-terminal__busy" role="status">Running…</span>{/if}
+      </form>
+    {/if}
+  </div>
 </div>
