@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onDestroy } from 'svelte';
   import Icon from '../atoms/Icon.svelte';
   import CodeEditor from './CodeEditor.svelte';
   import JSONNode from './JSONNode.svelte';
@@ -12,6 +13,9 @@
   let text = $state('');
   let error = $state('');
   let raw = $state(false);
+  let copied = $state(false);
+  let copyTimer: ReturnType<typeof setTimeout> | undefined;
+  onDestroy(() => clearTimeout(copyTimer));
   $effect(() => { raw = mode === 'raw'; });
   $effect(() => { const next = JSON.stringify(value, null, 2) ?? 'null'; if (next !== text && !error) text = next; });
   function update(next: string) {
@@ -58,9 +62,17 @@
     else return;
     emit(next as JsonValue);
   }
+  async function copyRaw() {
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => copied = false, 1800);
+    } catch { copied = false; }
+  }
 </script>
-<div class={`bf-json-editor bf-json-editor--${variant} ${className}`}><header><span><Icon name="Code" size="sm" /><strong>{label}</strong></span><button type="button" aria-pressed={raw} onclick={() => raw = !raw}>{raw ? 'Tree view' : 'Raw JSON'}</button></header>
-  {#if raw}<CodeEditor value={text} language="json" {readOnly} label={label} {variant} showLanguageSelect={false} showStatusFooter={false} onChange={update} />
+<div class={`bf-json-editor bf-json-editor--${variant} ${className}`}><header><span><Icon name="Code" size="sm" /><strong>{label}</strong></span><div class="bf-json-editor__header-actions">{#if raw}<span class="bf-json-editor__language">JSON</span><button type="button" aria-label={copied ? 'Copied JSON' : 'Copy JSON'} onclick={() => void copyRaw()}><Icon name={copied ? 'Check' : 'Copy'} size="sm" />{copied ? 'Copied' : 'Copy'}</button>{/if}<button type="button" aria-pressed={raw} onclick={() => raw = !raw}>{raw ? 'Tree view' : 'Raw JSON'}</button></div></header>
+  {#if raw}<CodeEditor value={text} language="json" {readOnly} label={label} {variant} showHeader={false} showStatusFooter={false} onChange={update} />
   {:else}<div class="bf-json-editor__tree" role="tree" aria-label={label}><JSONNode name="root" {value} path={[]} {readOnly} onSet={setAt} onDelete={deleteAt} onRename={renameAt} onAdd={addAt} /></div>{/if}
   {#if error}<p class="bf-json-editor__error" role="alert">{error}</p>{/if}
 </div>
