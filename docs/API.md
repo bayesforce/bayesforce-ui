@@ -4,7 +4,7 @@ Bayesforce UI is a Svelte 5 library. Import components and types from `@bayesfor
 
 ## State and callbacks
 
-Use Svelte's `bind:` syntax for state that the component can change. Components that accept `value` expose `onValueChange` when a callback is more convenient. The callback receives the same type as `value` and runs for user changes. Boolean controls use `checked` and `onCheckedChange`; components with several state fields name their callbacks after the field, such as `onPageChange` and `onLanguageChange`.
+Use Svelte's `bind:` syntax for state that the component can change. Value controls also expose `onValueChange` for user changes. The callback receives the same type as the bound value. `Checkbox`, `Radio`, and `Switch` use `checked` and `onCheckedChange`. Components with several state fields name callbacks after the field, such as `onPageChange` and `onLanguageChange`.
 
 ```svelte
 <script lang="ts">
@@ -25,13 +25,24 @@ Use Svelte's `bind:` syntax for state that the component can change. Components 
 <Select label="Role" options={roles} bind:value={role} />
 ```
 
-The input and selection components keep their value types stable: text and code use `string`, numeric scores use `number`, toggles use `boolean`, multiple selections use arrays, and structured editors use their exported data types. For example, `ScoreInput` binds a numeric score; its optional `onChange` also reports the selected grade metadata. `JSONEditor` binds `JsonValue`. `Slider` uses the exported `SliderValue` type for a single value or a range.
+Common state shapes are consistent across the library:
 
-Most composite components take data rather than embedded demonstration content. Pass typed arrays such as `options`, `items`, `columns`, or `steps`; use their exported item types when constructing data. Provide snippets where the component offers them for custom content. Storybook examples demonstrate these patterns.
+| State | Components | Type |
+| --- | --- | --- |
+| Text or code | `TextInput`, `Textarea`, `CodeEditor` | `string` |
+| Checked state | `Checkbox`, `Radio`, `Switch` | `boolean` |
+| Score | `ScoreInput` | `number` |
+| Multiple selection | `MultiSelect`, `TagsInput`, `Transfer` | `string[]` |
+| Slider | `Slider` | `SliderValue` (`number` or a two-number range) |
+| JSON data | `JSONEditor` | `JsonValue` |
+
+`ScoreInput` also provides grade metadata through `onChange`. `BooleanInput` uses `value` because its options can represent booleans, strings, or numbers. Use the exported types for structured component data and callbacks.
+
+Composite components take data rather than embedded demonstration content. Pass typed arrays such as `options`, `items`, `columns`, or `steps`; use their exported item types when constructing data. Provide Svelte snippets where the component offers them for custom content. Storybook examples demonstrate these patterns.
 
 ## Accessibility
 
-Provide a visible `label` where a control supports it. For icon-only actions, use the documented accessible name prop or native `aria-label`. Dialogs and drawers need a meaningful title. The library handles focus, keyboard interaction, and state attributes inside interactive components; consumers should still provide meaningful content, image alternatives, and contrast for custom colors.
+Provide a visible `label` where a control supports it. Pair primitive inputs with `InputLabel` and matching IDs. Give icon-only actions an accessible name. Dialogs and drawers need a meaningful title. Provide image alternatives and sufficient contrast when passing custom content or colors.
 
 ## Styling and extension
 

@@ -16,6 +16,23 @@ test('every public component has a Storybook example', () => {
   expect(exports.filter((name) => !titled.has(name))).toEqual([]);
 });
 
+test('Welcome links resolve and the page is accessible', async ({ page }) => {
+  await page.goto('/iframe.html?id=welcome--introduction&viewMode=story');
+  const root = page.locator('#storybook-root');
+  await expect(root.locator(':scope > *').first()).toBeVisible({ timeout: 15_000 });
+  const links = await root.locator('a[href*="?path=/story/"]').evaluateAll((elements) =>
+    elements.map((element) => (element as HTMLAnchorElement).href)
+  );
+  expect(links.length).toBeGreaterThan(0);
+  for (const link of links) {
+    const id = new URL(link).searchParams.get('path')?.replace('/story/', '');
+    expect(index.entries[id ?? ''], `Missing Storybook story for ${link}`).toBeDefined();
+  }
+  await expect(root.locator('.use code')).toContainText("import { Button } from '@bayesforce/ui';");
+  const result = await new AxeBuilder({ page }).include('#storybook-root').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(result.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) }))).toEqual([]);
+});
+
 for (const component of components) {
   test(`${component.id} renders without accessibility violations`, async ({ page }) => {
     await page.goto(`/iframe.html?id=${component.id}&viewMode=story`);

@@ -1,13 +1,16 @@
 {
   "name": "@bayesforce/ui",
   "version": "1.0.0",
-  "description": "Bayesforce Svelte components and design tokens",
+  "description": "Svelte 5 components and design tokens for Bayesforce products",
   "type": "module",
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/bayesforce/bayesforce-ui.git"
   },
+  "homepage": "https://github.com/bayesforce/bayesforce-ui#readme",
+  "bugs": "https://github.com/bayesforce/bayesforce-ui/issues",
+  "keywords": ["svelte", "svelte5", "components", "design-system", "bayesforce"],
   "packageManager": "pnpm@11.23.0",
   "engines": {
     "node": ">=24.16.0 <25"

@@ -1,5 +1,15 @@
 <script lang="ts">
-  import { Autocomplete, Badge, Button, Card, Icon } from '../src/lib';
+  import { Autocomplete, Badge, Button, Card, Icon, Table, type DataColumn } from '../src/lib';
+
+  const previewColumns: DataColumn[] = [
+    { key: 'product', header: 'Product' },
+    { key: 'stage', header: 'Stage' }
+  ];
+  const previewRows = [
+    { id: 'closer', product: 'Closer', stage: 'In progress' },
+    { id: 'mender', product: 'Mender', stage: 'In progress' },
+    { id: 'seeker', product: 'Seeker', stage: 'Ready' }
+  ];
 </script>
 
 <div class="welcome">
@@ -11,22 +21,22 @@
 
     <main>
       <section class="intro" aria-labelledby="welcome-title">
-        <p class="eyebrow">Component library · Svelte</p>
-        <h1 id="welcome-title">Build familiar interfaces<br />with a shared foundation<span class="period">.</span></h1>
-        <p class="lead">Bayesforce UI brings our design tokens and reusable components into one package for the Bayesforce products. Use this catalog to see each component in context, explore its states, and choose the right level of composition.</p>
+        <p class="eyebrow">Bayesforce UI · Svelte 5</p>
+        <h1 id="welcome-title">One visual language<br />across every product<span class="period">.</span></h1>
+        <p class="lead">A shared component library for Bayesforce interfaces. Explore working examples, adjust component controls, and build product experiences from the same foundation.</p>
         <div class="intro-actions">
-          <a class="primary-link" href="/?path=/story/atoms-button--primary" target="_top">Explore components <Icon name="ArrowUpRight" size={14} /></a>
-          <span>DM Sans · shared color tokens · Svelte 5</span>
+          <a class="primary-link" href="/?path=/story/atoms-button--playground" target="_top">Explore components <Icon name="ArrowUpRight" size={14} /></a>
+          <span>Typed APIs · shared tokens · accessible patterns</span>
         </div>
       </section>
 
       <section class="levels" aria-labelledby="levels-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">How the library is organized</p>
-            <h2 id="levels-title">Three levels of composition</h2>
+            <p class="eyebrow">Library structure</p>
+            <h2 id="levels-title">From elements to workflows</h2>
           </div>
-          <p>Start with the smallest useful piece. Combine pieces when they form a repeatable pattern.</p>
+          <p>Use an individual component where it fits. Compose them when a task calls for a complete pattern.</p>
         </div>
 
         <div class="level-list">
@@ -34,8 +44,8 @@
             <div class="level-copy">
               <span class="number">01 / Foundation</span>
               <h3>Atoms</h3>
-              <p>Single purpose elements with consistent styling and behavior. Buttons express actions, Badges show status, and Cards hold content.</p>
-              <a href="/?path=/story/atoms-button--primary" target="_top">Browse atoms <Icon name="ArrowUpRight" size={14} /></a>
+              <p>Focused elements such as buttons, badges, inputs, icons, and typography. Each has its own states and a clear role in an interface.</p>
+              <a href="/?path=/story/atoms-button--playground" target="_top">Browse atoms <Icon name="ArrowUpRight" size={14} /></a>
             </div>
             <div class="level-example atom-example" aria-label="Button and badge examples">
               <Card as="article" padding="sm"><Badge color="neutral" variant="subtle">New</Badge><p>Workspace ready</p><Button size="sm">Continue</Button></Card>
@@ -46,7 +56,7 @@
             <div class="level-copy">
               <span class="number">02 / Pattern</span>
               <h3>Molecules</h3>
-              <p>Small combinations that solve a recurring task. Autocomplete combines a search field with suggestions and selection.</p>
+              <p>Components that bring elements together for a task, including selection, navigation, feedback, and search.</p>
               <a href="/?path=/story/molecules-autocomplete--playground" target="_top">Browse molecules <Icon name="ArrowUpRight" size={14} /></a>
             </div>
             <div class="level-example card-example">
@@ -58,11 +68,11 @@
             <div class="level-copy">
               <span class="number">03 / Section</span>
               <h3>Organisms</h3>
-              <p>Larger sections bring components together around a product workflow. Publish one here when a section becomes a shared pattern.</p>
-
+              <p>Complete interface patterns for complex work: tables, editors, boards, timelines, and panels.</p>
+              <a href="/?path=/story/organisms-table--team-directory" target="_top">Browse organisms <Icon name="ArrowUpRight" size={14} /></a>
             </div>
             <div class="level-example grid-example">
-              <div class="product-preview"><h4>Workspace overview</h4><div class="preview-grid"><Card as="article" padding="sm"><span>Active projects</span><strong>12</strong></Card><Card as="article" padding="sm"><span>Needs attention</span><strong>3</strong></Card></div></div>
+              <div class="product-preview"><h4>Product overview</h4><Table data={previewRows} columns={previewColumns} size="sm" hoverable={false} /></div>
             </div>
           </article>
         </div>
@@ -71,15 +81,15 @@
       <section class="use" aria-labelledby="use-title">
         <div>
           <p class="eyebrow">Getting started</p>
-          <h2 id="use-title">Use the package in a product</h2>
-          <p>Import the shared stylesheet once, then bring in the components you need. The stylesheet supplies the font and color tokens used throughout this catalog.</p>
+          <h2 id="use-title">Bring the system into your app</h2>
+          <p>Import the stylesheet once, then use the components you need. Types, variants, and interactive examples are available throughout this studio.</p>
         </div>
-        <pre><code>import '@bayesforce/ui/styles.css';
-import { Button } from '@bayesforce/ui';</code></pre>
+        <pre tabindex="0"><code>import '@bayesforce/ui/styles.css';
+import &#123; Button &#125; from '@bayesforce/ui';</code></pre>
       </section>
     </main>
 
-    <footer><span>Bayesforce UI</span><span>Designed to grow with the products.</span></footer>
+    <footer><span>Bayesforce UI Studio</span><span>Shared components for the Bayesforce product family.</span></footer>
   </div>
 </div>
 
@@ -125,10 +135,7 @@ import { Button } from '@bayesforce/ui';</code></pre>
   .card-example :global(.bf-autocomplete) { width: min(100%, 350px); }
   .product-preview { width: 100%; max-width: 500px; padding: 1.25rem; border: 1px solid var(--bf-border-gray); background: white; }
   .product-preview h4 { margin: 0 0 1rem; font-size: 1.05rem; }
-  .preview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
-  .preview-grid :global(.bf-card) { display: grid; gap: .5rem; }
-  .preview-grid span { color: var(--bf-slate-gray); font-size: .7rem; }
-  .preview-grid strong { font-size: 1.5rem; }
+  .grid-example :global(.bf-table) { border: 1px solid var(--bf-border-gray); }
   .use { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; padding: 3rem; background: var(--bf-graphite); color: white; }
   .use p:not(.eyebrow) { max-width: 55ch; margin: 1rem 0 0; color: #c4c7c8; font-size: 0.9rem; line-height: 1.65; }
   .use pre { min-width: 0; overflow-x: auto; margin: 0; padding: 1.5rem; border: 1px solid #515356; border-radius: 0.25rem; color: #f6f5f2; font: 0.8rem/1.9 ui-monospace, SFMono-Regular, Consolas, monospace; }
