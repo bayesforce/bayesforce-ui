@@ -7,6 +7,7 @@
   import Icon from "../../src/lib/atoms/Icon.svelte";
   import Badge from "../../src/lib/atoms/Badge.svelte";
   let open = $state(true);
+  let narrowOpen = $state(false);
 </script>
 <Story name="Context inspector" asChild>
   <div class="demo">
@@ -29,7 +30,19 @@
     </DrawerPush>
   </div>
 </Story>
+<Story name="Narrow workspace" asChild>
+  <div class="narrow-demo">
+    <DrawerPush bind:open={narrowOpen} title="Inspector" description="Selected item" width="340px">
+      {#snippet children()}
+        <div class="stage"><h2>Workspace</h2><p>The page keeps its width while the inspector overlays it in a narrow container.</p><button type="button" onclick={() => (narrowOpen = true)}>Open inspector</button></div>
+      {/snippet}
+      {#snippet content()}<div class="section-title">ITEM DETAILS</div><p>Use this space for any content your product needs.</p>{/snippet}
+      {#snippet footer()}<button type="button" onclick={() => (narrowOpen = false)}>Done</button>{/snippet}
+    </DrawerPush>
+  </div>
+</Story>
 <style>
+  .narrow-demo { width:min(100%,390px);min-height:360px;border:1px solid #e4e8e6;border-radius:12px;overflow:hidden; }
   .demo { width: min(100%, 1060px); min-height: 420px; border: 1px solid #e4e8e6; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 30px #2028200a; }
   .stage { padding: 36px; font-family: var(--bf-font-body); }
   .eyebrow,.section-title { display:flex;align-items:center;gap:7px;color:#66726e;font-size:11px;font-weight:800;letter-spacing:.08em; }

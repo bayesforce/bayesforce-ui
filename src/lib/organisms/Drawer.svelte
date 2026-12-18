@@ -11,6 +11,7 @@
     side = "right",
     width = "420px",
     closeOnBackdrop = true,
+    closeOnEscape = true,
     class: className = "",
   }: {
     open?: boolean;
@@ -22,10 +23,12 @@
     side?: "left" | "right";
     width?: string;
     closeOnBackdrop?: boolean;
+    closeOnEscape?: boolean;
     class?: string;
   } = $props();
   let dialog: HTMLDialogElement;
   const id = $props.id();
+  const descriptionId = `${id}-description`;
   $effect(() => {
     if (!dialog) return;
     if (open && !dialog.open) dialog.showModal();
@@ -43,11 +46,12 @@
   class={`bf-drawer bf-drawer--${side} ${className}`}
   style={`--bf-drawer-width:${width}`}
   aria-labelledby={title ? id : undefined}
+  aria-describedby={description ? descriptionId : undefined}
   aria-label={title ? undefined : "Drawer"}
   onclose={close}
   oncancel={(e) => {
     e.preventDefault();
-    close();
+    if (closeOnEscape) close();
   }}
   onclick={(e) => {
     if (closeOnBackdrop && e.target === dialog) close();
@@ -56,7 +60,7 @@
   <div class="bf-drawer__surface">
     <header>
       <div>
-        {#if title}<h2 {id}>{title}</h2>{/if}{#if description}<p>
+        {#if title}<h2 {id}>{title}</h2>{/if}{#if description}<p id={descriptionId}>
             {description}
           </p>{/if}
       </div>
