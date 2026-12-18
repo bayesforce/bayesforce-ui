@@ -35,7 +35,7 @@
   }
 </script>
 
-<fieldset class={`bf-choice-group bf-choice-group--${variant} bf-choice-group--${direction} ${className}`} disabled={disabled} aria-describedby={hasMessage ? messageId : undefined}>
+<fieldset class={`bf-choice-group bf-radio-group bf-choice-group--${variant} bf-choice-group--${direction} ${className}`} disabled={disabled} aria-describedby={hasMessage ? messageId : undefined}>
   {#if label}<legend class={classNames.label ?? ''}>{label}</legend>{/if}
   <div class={`bf-choice-group__items ${classNames.items ?? ''}`}>
     {#each options as option (option.value)}
