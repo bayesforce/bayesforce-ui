@@ -8,6 +8,7 @@ The first stable Bayesforce UI release.
 - Shared DM Sans typography, color tokens, icons, and component styles.
 - Typed state and callback APIs, composition hooks, and accessible interaction patterns.
 - Browser tests for component behavior and Storybook accessibility, enforced on pull requests and before publication.
+- Refined Accordion states, content composition, and styling hooks.
 
 Version 1 is the supported package line. Applications using the initial package release should update their dependency and lockfile to `@bayesforce/ui@^1.0.0`.
 

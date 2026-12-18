@@ -71,7 +71,7 @@ export { default as CheckboxGroup } from './molecules/CheckboxGroup.svelte';
 export type { ChoiceOption } from './molecules/CheckboxGroup.svelte';
 export { default as RadioGroup } from './molecules/RadioGroup.svelte';
 export { default as Accordion } from './molecules/Accordion.svelte';
-export type { AccordionItem } from './molecules/Accordion.svelte';
+export type { AccordionItem, AccordionClassNames } from './molecules/Accordion.svelte';
 export { default as Alert } from './molecules/Alert.svelte';
 export { default as Popover } from './molecules/Popover.svelte';
 export { default as Tooltip } from './molecules/Tooltip.svelte';

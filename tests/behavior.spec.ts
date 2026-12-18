@@ -106,3 +106,18 @@ test('tree expansion exposes children and preserves selection', async ({ page })
   await page.getByRole('treeitem', { name: /Button.svelte/ }).click();
   await expect(page.locator('.demo > p')).toContainText('button');
 });
+
+test('accordion keeps independent panels open and labels their content', async ({ page }) => {
+  await story(page, 'molecules-accordion--multiple-panels');
+  const setup = page.getByRole('button', { name: /How do I get started/ });
+  const support = page.getByRole('button', { name: /Where can I get help/ });
+  await expect(setup).toHaveAttribute('aria-expanded', 'true');
+  await support.click();
+  await expect(support).toHaveAttribute('aria-expanded', 'true');
+  await expect(setup).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('region', { name: /Where can I get help/ })).toBeVisible();
+  await setup.click();
+  await expect(setup).toHaveAttribute('aria-expanded', 'false');
+  await expect(support).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('button', { name: 'Archived workspace' })).toBeDisabled();
+});
