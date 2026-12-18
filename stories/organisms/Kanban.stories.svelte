@@ -21,4 +21,4 @@
 </script>
 <Story name="Project board" asChild><div class="demo"><div class="heading"><h2>Project board</h2><p>Find, move, and organize work across the team.</p></div><Kanban bind:columns onCardClick={(card) => lastAction = `Opened ${card.title}`} onCardAction={(action, card) => lastAction = `${action} ${card.title}`} /><p class="status" aria-live="polite">{lastAction}</p></div></Story>
 <Story name="Minimal board" args={{ columns, searchable: false, variant: 'minimal', allowAdd: false }} />
-<style>.demo{max-width:1150px;padding:24px;font-family:var(--bf-font-body)}.heading h2{font-size:20px;margin:0 0 4px}.heading p,.status{color:#718078;font-size:12px;margin:0 0 18px}.status{margin-top:12px}</style>
+<style>.demo{max-width:1150px;padding:24px;font-family:var(--bf-font-body)}.heading h2{font-size:20px;margin:0 0 4px}.heading p,.status{color:#536158;font-size:12px;margin:0 0 18px}.status{margin-top:12px}</style>

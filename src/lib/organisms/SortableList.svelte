@@ -9,29 +9,34 @@
   };
   let {
     items = $bindable<SortableItem[]>([]),
+    onItemsChange,
     onChange,
     disabled = false,
     removable = false,
     onRemove,
+    class: className = '',
   }: {
     items?: SortableItem[];
+    onItemsChange?: (items: SortableItem[]) => void;
     onChange?: (items: SortableItem[]) => void;
     disabled?: boolean;
     removable?: boolean;
     onRemove?: (item: SortableItem) => void;
+    class?: string;
   } = $props();
   let dragging = $state<string | null>(null);
-  function remove(item: SortableItem) { if (disabled) return; items = items.filter((entry) => entry.id !== item.id); onChange?.(items); onRemove?.(item); }
+  function remove(item: SortableItem) { if (disabled) return; items = items.filter((entry) => entry.id !== item.id); onItemsChange?.(items); onChange?.(items); onRemove?.(item); }
   function move(from: number, to: number) {
     if (disabled || from === to || to < 0 || to >= items.length) return;
     const next = [...items];
     next.splice(to, 0, next.splice(from, 1)[0]);
     items = next;
+    onItemsChange?.(next);
     onChange?.(next);
   }
 </script>
 
-<ol class="bf-sortable-list" aria-label="Sortable items">
+<ol class={`bf-sortable-list ${className}`} aria-label="Sortable items">
   {#each items as item, index (item.id)}<li
       draggable={!disabled}
       ondragstart={(e) => {

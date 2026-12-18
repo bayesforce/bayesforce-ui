@@ -3,15 +3,9 @@
   import { basicSetup } from 'codemirror';
   import { Compartment, EditorState, type Extension } from '@codemirror/state';
   import { EditorView } from '@codemirror/view';
-  import { javascript } from '@codemirror/lang-javascript';
-  import { json } from '@codemirror/lang-json';
-  import { python } from '@codemirror/lang-python';
-  import { sql } from '@codemirror/lang-sql';
-  import { cpp } from '@codemirror/lang-cpp';
-  import { java } from '@codemirror/lang-java';
-  import { oneDark } from '@codemirror/theme-one-dark';
-  import { vim } from '@replit/codemirror-vim';
-  import { emacs } from '@replit/codemirror-emacs';
+  import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
+  import { tags } from '@lezer/highlight';
+  import { oneDarkTheme } from '@codemirror/theme-one-dark';
   import Icon from '../atoms/Icon.svelte';
 
   const defaultLanguages = [
@@ -20,8 +14,21 @@
     { value: 'sql', label: 'SQL' }, { value: 'cpp', label: 'C++' },
     { value: 'java', label: 'Java' }, { value: 'text', label: 'Plain text' }
   ];
+  // Keep One Dark's editor chrome, with syntax colors that meet normal-text contrast.
+  const darkSyntax = syntaxHighlighting(HighlightStyle.define([
+    { tag: tags.keyword, color: '#d99af2' },
+    { tag: [tags.name, tags.deleted, tags.character, tags.propertyName, tags.macroName], color: '#f28c95' },
+    { tag: [tags.function(tags.variableName), tags.labelName], color: '#61afef' },
+    { tag: [tags.color, tags.constant(tags.name), tags.standard(tags.name), tags.atom, tags.bool], color: '#e5c07b' },
+    { tag: [tags.definition(tags.name), tags.separator], color: '#abb2bf' },
+    { tag: [tags.typeName, tags.className, tags.number, tags.changed, tags.annotation, tags.modifier, tags.self, tags.namespace], color: '#e5c07b' },
+    { tag: [tags.operator, tags.operatorKeyword, tags.url, tags.escape, tags.regexp, tags.link, tags.special(tags.string)], color: '#56b6c2' },
+    { tag: [tags.meta, tags.comment], color: '#abb2bf' },
+    { tag: [tags.processingInstruction, tags.string, tags.inserted], color: '#98c379' },
+    { tag: tags.invalid, color: '#f28c95' },
+  ]));
   let {
-    value = $bindable(''), onChange,
+    value = $bindable(''), onValueChange, onChange,
     language = $bindable('typescript'), onLanguageChange,
     languages = defaultLanguages, variant = 'dark', readOnly = false,
     showLineNumbers = true, showLanguageSelect = true, showCopy = true, showStatusFooter = true,
@@ -29,7 +36,7 @@
     keymap = $bindable<'standard' | 'vim' | 'emacs'>('standard'),
     label = 'Code editor', class: className = ''
   }: {
-    value?: string; onChange?: (code: string) => void;
+    value?: string; onValueChange?: (code: string) => void; onChange?: (code: string) => void;
     language?: string; onLanguageChange?: (language: string) => void;
     languages?: { value: string; label: string }[];
     variant?: 'dark' | 'light' | 'minimal'; readOnly?: boolean;
@@ -44,26 +51,43 @@
   let column = $state(1);
   let copied = $state(false);
   let copyTimer: ReturnType<typeof setTimeout> | undefined;
+  let syncingExternal = false;
   const languageSlot = new Compartment();
   const themeSlot = new Compartment();
   const keymapSlot = new Compartment();
   const readOnlySlot = new Compartment();
   const tabSizeSlot = new Compartment();
   const gutterSlot = new Compartment();
+  const labelSlot = new Compartment();
 
-  function languageExtension(name: string): Extension {
+  async function languageExtension(name: string): Promise<Extension> {
     switch (name) {
-      case 'typescript': return javascript({ typescript: true, jsx: true });
-      case 'javascript': return javascript({ jsx: true });
-      case 'json': return json();
-      case 'python': return python();
-      case 'sql': return sql();
-      case 'cpp': return cpp();
-      case 'java': return java();
+      case 'typescript': return (await import('@codemirror/lang-javascript')).javascript({ typescript: true, jsx: true });
+      case 'javascript': return (await import('@codemirror/lang-javascript')).javascript({ jsx: true });
+      case 'json': return (await import('@codemirror/lang-json')).json();
+      case 'python': return (await import('@codemirror/lang-python')).python();
+      case 'sql': return (await import('@codemirror/lang-sql')).sql();
+      case 'cpp': return (await import('@codemirror/lang-cpp')).cpp();
+      case 'java': return (await import('@codemirror/lang-java')).java();
       default: return [];
     }
   }
-  function keymapExtension(mode: 'standard' | 'vim' | 'emacs'): Extension { return mode === 'vim' ? vim() : mode === 'emacs' ? emacs() : []; }
+  async function keymapExtension(mode: 'standard' | 'vim' | 'emacs'): Promise<Extension> {
+    return mode === 'vim' ? (await import('@replit/codemirror-vim')).vim() : mode === 'emacs' ? (await import('@replit/codemirror-emacs')).emacs() : [];
+  }
+  // Keep optional modes out of the initial bundle and ignore imports that finish after a prop changes.
+  async function refreshLanguage(next: string) {
+    const editor = view;
+    if (!editor) return;
+    const extension = await languageExtension(next);
+    if (view === editor && language === next) editor.dispatch({ effects: languageSlot.reconfigure(extension) });
+  }
+  async function refreshKeymap(next: 'standard' | 'vim' | 'emacs') {
+    const editor = view;
+    if (!editor) return;
+    const extension = await keymapExtension(next);
+    if (view === editor && keymap === next) editor.dispatch({ effects: keymapSlot.reconfigure(extension) });
+  }
   function updateSelection(editor: EditorView) {
     const head = editor.state.selection.main.head;
     const current = editor.state.doc.lineAt(head);
@@ -77,14 +101,19 @@
         doc: value,
         extensions: [
           basicSetup,
-          languageSlot.of(languageExtension(language)),
-          themeSlot.of(variant === 'dark' ? oneDark : []),
-          keymapSlot.of(keymapExtension(keymap)),
+          languageSlot.of([]),
+          themeSlot.of(variant === 'dark' ? [oneDarkTheme, darkSyntax] : []),
+          keymapSlot.of([]),
           readOnlySlot.of(EditorState.readOnly.of(readOnly)),
           tabSizeSlot.of(EditorState.tabSize.of(Math.max(1, tabSize))),
           gutterSlot.of(showLineNumbers ? [] : EditorView.theme({ '.cm-gutters': { display: 'none' } })),
+          labelSlot.of(EditorView.contentAttributes.of({ 'aria-label': label })),
           EditorView.updateListener.of((update) => {
-            if (update.docChanged) { value = update.state.doc.toString(); onChange?.(value); }
+            if (update.docChanged) {
+              const next = update.state.doc.toString();
+              value = next;
+              if (!syncingExternal) { onValueChange?.(next); onChange?.(next); }
+            }
             if (update.selectionSet || update.docChanged) updateSelection(update.view);
           })
         ]
@@ -92,13 +121,14 @@
     });
     return () => { view?.destroy(); view = undefined; clearTimeout(copyTimer); };
   });
-  $effect(() => { if (view && view.state.doc.toString() !== value) view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: value } }); });
-  $effect(() => { view?.dispatch({ effects: languageSlot.reconfigure(languageExtension(language)) }); });
-  $effect(() => { view?.dispatch({ effects: themeSlot.reconfigure(variant === 'dark' ? oneDark : []) }); });
-  $effect(() => { view?.dispatch({ effects: keymapSlot.reconfigure(keymapExtension(keymap)) }); });
+  $effect(() => { if (view && view.state.doc.toString() !== value) { syncingExternal = true; try { view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: value } }); } finally { syncingExternal = false; } } });
+  $effect(() => { if (view) void refreshLanguage(language); });
+  $effect(() => { view?.dispatch({ effects: themeSlot.reconfigure(variant === 'dark' ? [oneDarkTheme, darkSyntax] : []) }); });
+  $effect(() => { if (view) void refreshKeymap(keymap); });
   $effect(() => { view?.dispatch({ effects: readOnlySlot.reconfigure(EditorState.readOnly.of(readOnly)) }); });
   $effect(() => { view?.dispatch({ effects: tabSizeSlot.reconfigure(EditorState.tabSize.of(Math.max(1, tabSize))) }); });
   $effect(() => { view?.dispatch({ effects: gutterSlot.reconfigure(showLineNumbers ? [] : EditorView.theme({ '.cm-gutters': { display: 'none' } })) }); });
+  $effect(() => { view?.dispatch({ effects: labelSlot.reconfigure(EditorView.contentAttributes.of({ 'aria-label': label })) }); });
   async function copy() {
     try { await navigator.clipboard.writeText(value); copied = true; clearTimeout(copyTimer); copyTimer = setTimeout(() => copied = false, 1800); }
     catch { copied = false; }

@@ -97,7 +97,7 @@
   padding: 2px 4px;
   border-radius: 4px;
   background: #f5f6f4;
-  color: #79817e;
+  color:#536158;
   font: 500 11px/1.2 var(--bf-font-body);
 }
 
@@ -109,7 +109,7 @@
 
 .bf-dropdown__group {
   padding: 8px 10px 5px;
-  color: #7b817d;
+  color:#536158;
   font-size: 10px;
   font-weight: 750;
   letter-spacing: .095em;

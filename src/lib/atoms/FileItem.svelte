@@ -88,7 +88,7 @@
   .bf-file-item-info { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
   .bf-file-item-name { color: #28302b; font-size: 0.81rem; font-weight: 650; overflow-wrap: anywhere; }
   .bf-file-item-name--single { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .bf-file-item-sub { overflow: hidden; color: #737b75; font-size: 0.72rem; text-overflow: ellipsis; white-space: nowrap; }
+  .bf-file-item-sub { overflow: hidden; color:#536158; font-size: 0.72rem; text-overflow: ellipsis; white-space: nowrap; }
   .bf-file-item-download { display: inline-flex; flex: none; align-items: center; justify-content: center; align-self: stretch; min-width: 34px; padding: 0.35rem; border: 0; border-left: 1px solid #e1e4e1; background: transparent; color: #59645d; cursor: pointer; }
   .bf-file-item-download:hover { background: #f2f4f2; color: #28302b; }
 </style>

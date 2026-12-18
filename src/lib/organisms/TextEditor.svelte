@@ -3,12 +3,12 @@
   import Icon from '../atoms/Icon.svelte';
   import type { IconName } from '../atoms/iconCatalogue.js';
   let {
-    value = $bindable(''), label = 'Rich text editor', onChange, onPublish,
+    value = $bindable(''), label = 'Rich text editor', onValueChange, onChange, onPublish,
     readOnly = false, placeholder = 'Write something…',
     showOutline = false, showWordCount = true, showToolbar = true,
     class: className = ''
   }: {
-    value?: string; label?: string; onChange?: (html: string) => void; onPublish?: (html: string) => void;
+    value?: string; label?: string; onValueChange?: (html: string) => void; onChange?: (html: string) => void; onPublish?: (html: string) => void;
     readOnly?: boolean; placeholder?: string; showOutline?: boolean; showWordCount?: boolean; showToolbar?: boolean; class?: string;
   } = $props();
   let editor = $state<HTMLDivElement>();
@@ -41,7 +41,7 @@
     wordCount = (editor.textContent?.trim().match(/\S+/g) ?? []).length;
     outline = Array.from(editor.querySelectorAll<HTMLHeadingElement>('h1,h2,h3')).map((heading) => { const id = heading.id || `bf-editor-heading-${crypto.randomUUID()}`; heading.id = id; return { id, text: heading.textContent?.trim() ?? '', level: Number(heading.tagName.slice(1)) }; });
   }
-  function change() { if (!editor) return; value = clean(editor.innerHTML); onChange?.(value); refresh(); }
+  function change() { if (!editor) return; value = clean(editor.innerHTML); onValueChange?.(value); onChange?.(value); refresh(); }
   function format(command: string) {
     if (!editor || readOnly) return;
     editor.focus();

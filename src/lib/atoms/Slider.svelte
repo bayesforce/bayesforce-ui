@@ -15,6 +15,7 @@
     showTooltip = true,
     tooltipFormatter,
     onChange,
+    onValueChange,
     onChangeComplete,
     onChangeEnd,
     class: className = '',
@@ -31,6 +32,7 @@
     showTooltip?: boolean | 'always';
     tooltipFormatter?: (value: number) => string;
     onChange?: (value: SliderValue) => void;
+    onValueChange?: (value: SliderValue) => void;
     onChangeComplete?: (value: SliderValue) => void;
     onChangeEnd?: (value: SliderValue) => void;
   } = $props();
@@ -65,6 +67,7 @@
     input.value = String(bounded);
     value = range ? (handle === 'lower' ? [bounded, upper] : [lower, bounded]) : bounded;
     onChange?.(value);
+    onValueChange?.(value);
   }
   function complete() {
     onChangeComplete?.(value);
@@ -99,7 +102,7 @@
   .bf-slider input:focus-visible { outline: 2px solid #3a453d; outline-offset: 4px; }
   .bf-slider input:disabled { cursor: not-allowed; }
   .bf-slider-value { min-width: 2rem; font-variant-numeric: tabular-nums; }
-  .bf-slider-marks { position: absolute; right: 2rem; bottom: -14px; left: 0; height: 14px; color: #737b75; font-size: .68rem; }
+  .bf-slider-marks { position: absolute; right: 2rem; bottom: -14px; left: 0; height: 14px; color:#536158; font-size: .68rem; }
   .bf-slider-marks span { position: absolute; transform: translateX(-50%); }
   .bf-slider--vertical { width: 64px; height: 220px; flex-direction: column; }
   .bf-slider--vertical .bf-slider-track { width: 6px; height: 100%; flex: 1; }

@@ -38,6 +38,6 @@
 <Story name="Compact bordered" args={{ data: rows, columns, size: 'sm', bordered: true, hoverable: false }} />
 <style>
   .demo{max-width:900px;padding:26px;font-family:var(--bf-font-body)}
-  .demo__bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.demo__bar h2{font-size:19px;margin:0}.demo__bar p,.demo>p{font-size:12px;color:#6c766f}.demo__bar button{padding:8px 12px;background:white;border:1px solid #dce4dd;border-radius:6px;cursor:pointer}
-  .person{display:flex;align-items:center;gap:10px}.person strong,.person small{display:block}.person small{margin-top:2px;color:#758078;font-size:11px}
+  .demo__bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.demo__bar h2{font-size:19px;margin:0}.demo__bar p,.demo>p{font-size:12px;color:#536158}.demo__bar button{padding:8px 12px;background:white;border:1px solid #dce4dd;border-radius:6px;cursor:pointer}
+  .person{display:flex;align-items:center;gap:10px}.person strong,.person small{display:block}.person small{margin-top:2px;color:#536158;font-size:11px}
 </style>

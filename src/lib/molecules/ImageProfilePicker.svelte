@@ -80,7 +80,7 @@
 
 <div class={`bf-profilepicker bf-profilepicker--${variant} ${className}`}>
   {#if label}<label class="bf-select-field__label" for={id}>{label}</label>{/if}
-  <input bind:this={input} id={id} type="file" accept="image/*" disabled={disabled || readOnly} class="bf-visually-hidden" tabindex="-1" onchange={selected} />
+  <input bind:this={input} id={id} type="file" accept="image/*" aria-label={label ?? uploadButtonLabel} disabled={disabled || readOnly} class="bf-visually-hidden" tabindex="-1" onchange={selected} />
   <div class="bf-profilepicker__body"><Avatar name={fullName} src={preview ?? undefined} size={variant === 'compact' ? 'lg' : 'xl'} />
     {#if !disabled && !readOnly}<div class="bf-profilepicker__actions">
       <Button variant={preview ? 'secondary' : 'outline'} size="sm" leftIcon="Upload" onclick={() => input?.click()}>{preview ? changeButtonLabel : uploadButtonLabel}</Button>

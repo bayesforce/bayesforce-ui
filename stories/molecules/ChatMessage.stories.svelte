@@ -119,18 +119,18 @@
   .chat-header { display: flex; align-items: center; gap: 0.8rem; min-height: 72px; padding: 0.8rem 1.2rem; border-bottom: 1px solid #edf0ed; }
   .chat-header-copy { display: flex; flex: 1; flex-direction: column; gap: 0.2rem; min-width: 0; }
   .chat-header-copy strong { font-size: 0.92rem; }
-  .chat-header-copy span { overflow: hidden; color: #747a77; font-size: 0.76rem; text-overflow: ellipsis; white-space: nowrap; }
+  .chat-header-copy span { overflow: hidden; color:#536158; font-size: 0.76rem; text-overflow: ellipsis; white-space: nowrap; }
   .selection-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; padding: 0.45rem 1.1rem; border-bottom: 1px solid #e5eae6; background: #f4f7f4; }
   .selection-count { flex: none; font-size: 0.8rem; font-weight: 700; }
   .selection-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 0.15rem; }
   .messages { display: flex; flex: 1; flex-direction: column; gap: 1rem; min-height: 0; overflow-y: auto; padding: 1.1rem 1.2rem 1.4rem; background: #fdfdfc; }
-  .day { align-self: center; margin: 0 0 0.3rem; color: #8b918d; font-size: 0.72rem; }
+  .day { align-self: center; margin: 0 0 0.3rem; color:#536158; font-size: 0.72rem; }
   .composer { display: flex; gap: 0.65rem; padding: 0.8rem 1rem; border-top: 1px solid #edf0ed; }
   .composer input { flex: 1; min-width: 0; padding: 0 0.9rem; border: 1px solid #dfe3df; border-radius: 7px; background: white; color: #202124; font: inherit; font-size: 0.85rem; }
   .composer input:focus { border-color: #89938e; outline: 2px solid #e5eae6; }
-  .chat-hint { margin: 0; padding: 0 1rem 0.7rem; color: #8b918d; font-size: 0.7rem; }
+  .chat-hint { margin: 0; padding: 0 1rem 0.7rem; color:#536158; font-size: 0.7rem; }
   .notice { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .empty { margin: auto; color: #747a77; font-size: 0.85rem; }
+  .empty { margin: auto; color:#536158; font-size: 0.85rem; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media (max-width: 560px) { .chat { height: 78vh; border-radius: 10px; } .chat-header, .messages { padding-inline: 0.8rem; } .selection-bar { align-items: flex-start; flex-direction: column; } }
 </style>

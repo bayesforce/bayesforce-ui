@@ -8,9 +8,9 @@
     duration?: number | false; icon?: IconName;
     action?: { label: string; onClick: () => void };
   };
-  let { items = $bindable<ToastItem[]>([]), onDismiss, position = 'bottom-right' }: {
+  let { items = $bindable<ToastItem[]>([]), onDismiss, position = 'bottom-right', class: className = '' }: {
     items?: ToastItem[]; onDismiss?: (id: string) => void;
-    position?: 'bottom-right' | 'top-right' | 'bottom-left';
+    position?: 'bottom-right' | 'top-right' | 'bottom-left'; class?: string;
   } = $props();
   let timers = new Map<string, ReturnType<typeof setTimeout>>();
   function dismiss(id: string) {
@@ -28,7 +28,7 @@
     return item.variant === 'success' ? 'CheckCircle' : item.variant === 'warning' ? 'AlertCircle' : item.variant === 'danger' ? 'Alert' : 'InfoCircle';
   }
 </script>
-<div class={`bf-toasts bf-toasts--${position}`} aria-live="polite" aria-relevant="additions text">
+<div class={`bf-toasts bf-toasts--${position} ${className}`} aria-live="polite" aria-relevant="additions text">
   {#each items as item (item.id)}<div class={`bf-toast bf-toast--${item.variant ?? 'info'}`} role={item.variant === 'danger' ? 'alert' : 'status'}>
     <span class="bf-toast__icon"><Icon name={iconFor(item)} size="sm" /></span>
     <div class="bf-toast__body">{#if item.title}<strong>{item.title}</strong>{/if}<p>{item.description}</p>{#if item.action}<button type="button" class="bf-toast__action" onclick={() => { item.action?.onClick(); dismiss(item.id); }}>{item.action.label}</button>{/if}</div>

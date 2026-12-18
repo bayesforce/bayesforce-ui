@@ -32,6 +32,7 @@
     onTabChange,
     onActionClick,
     onCollapseChange,
+    class: className = "",
   }: {
     tabs?: RibbonTab[];
     activeTabId?: string;
@@ -41,6 +42,7 @@
     onTabChange?: (id: string) => void;
     onActionClick?: (action: RibbonAction) => void;
     onCollapseChange?: (collapsed: boolean) => void;
+    class?: string;
   } = $props();
   let current = $derived(
     tabs.find((tab) => tab.id === activeTabId && !tab.disabled) ??
@@ -82,7 +84,7 @@
   }
 </script>
 
-<div class={`bf-ribbon bf-ribbon--${density}`}>
+<div class={`bf-ribbon bf-ribbon--${density} ${className}`}>
   <div class="bf-ribbon__top">
     <div
       role="tablist"

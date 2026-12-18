@@ -16,12 +16,14 @@
     placeholder = "Search commands",
     onClose,
     shortcutListener = true,
+    class: className = "",
   }: {
     open?: boolean;
     actions?: SpotlightAction[];
     placeholder?: string;
     onClose?: () => void;
     shortcutListener?: boolean;
+    class?: string;
   } = $props();
   let dialog: HTMLDialogElement;
   let input: HTMLInputElement;
@@ -78,7 +80,7 @@
 
 <dialog
   bind:this={dialog}
-  class="bf-spotlight"
+  class={`bf-spotlight ${className}`}
   aria-label="Command search"
   onclose={close}
   oncancel={(e) => {

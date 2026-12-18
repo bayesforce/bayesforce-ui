@@ -19,3 +19,5 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm validate
       - run: pnpm storybook:build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:browser

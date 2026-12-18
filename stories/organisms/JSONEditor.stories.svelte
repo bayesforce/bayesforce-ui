@@ -8,4 +8,4 @@
 </script>
 <Story name="Nested structure" asChild><div class="demo"><JSONEditor bind:value={data} label="Workspace configuration" /><p>Current value: {JSON.stringify(data)}</p></div></Story>
 <Story name="Raw JSON" args={{ value: { project: 'Atlas', flags: { activity: true, metrics: false } }, mode: 'raw', label: 'Raw configuration' }} />
-<style>.demo{max-width:800px;padding:24px;font-family:var(--bf-font-body)}.demo p{color:#728077;font-size:11px;overflow-wrap:anywhere}</style>
+<style>.demo{max-width:800px;padding:24px;font-family:var(--bf-font-body)}.demo p{color:#536158;font-size:11px;overflow-wrap:anywhere}</style>

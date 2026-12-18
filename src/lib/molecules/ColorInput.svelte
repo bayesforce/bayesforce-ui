@@ -9,7 +9,7 @@
   const clamp = (value: number, max: number) => Math.min(max, Math.max(0, value));
 
   let {
-    value = $bindable('#52685B'),
+    value = $bindable(''),
     format = 'hex',
     showFormatToggle = false,
     size = 'md',
@@ -17,6 +17,7 @@
     name,
     swatches = DEFAULT_SWATCHES,
     onChange,
+    onValueChange,
     class: className = '',
     classNames = {}
   }: {
@@ -28,6 +29,7 @@
     name?: string;
     swatches?: string[];
     onChange?: (color: string) => void;
+    onValueChange?: (color: string) => void;
     class?: string;
     classNames?: { root?: string; shell?: string; popover?: string; swatch?: string };
   } = $props();
@@ -37,7 +39,8 @@
   let open = $state(false);
   let activeFormat = $state<ColorFormat>();
   let currentFormat = $derived(activeFormat ?? format);
-  let color = $derived(normalizeHex(value) ?? '#52685B');
+  // The picker needs a canvas color, but an omitted value remains empty for consumers.
+  let color = $derived(normalizeHex(value) ?? '#FFFFFF');
   let rgb = $derived(hexToRgb(color));
   let hsl = $derived(rgbToHsl(rgb));
   let hsv = $derived(rgbToHsv(rgb));
@@ -49,7 +52,7 @@
   let invalidText = $state(false);
 
   // Keep the text field in sync with external value changes and format changes.
-  $effect(() => { typedText = formatColor(color, currentFormat); invalidText = false; });
+  $effect(() => { typedText = value ? formatColor(color, currentFormat) : ''; invalidText = false; });
   onMount(() => {
     hasEyedropper = 'EyeDropper' in window;
     const closeOnOutside = (event: PointerEvent) => { if (!root?.contains(event.target as Node)) open = false; };
@@ -65,6 +68,7 @@
     value = normalized;
     invalidText = false;
     onChange?.(normalized);
+    onValueChange?.(normalized);
   }
   function cycleFormat() {
     const formats: ColorFormat[] = ['hex', 'rgb', 'hsl'];
@@ -139,11 +143,11 @@
 </script>
 
 <div bind:this={root} class={`bf-color-picker ${className} ${classNames.root ?? ''}`}>
-  {#if name}<input type="hidden" {name} value={color} {disabled} />{/if}
+  {#if name}<input type="hidden" {name} value={normalizeHex(value) ?? ''} {disabled} />{/if}
   <div class={`bf-color-input bf-input-shell bf-input-shell--${size} ${classNames.shell ?? ''}`} data-disabled={disabled} data-error={invalidText}>
-    <button type="button" class={`swatch-trigger ${classNames.swatch ?? ''}`} style:background-color={color} aria-label="Open color picker" aria-expanded={open} {disabled} onclick={() => open = !open}></button>
-    <input class="bf-input color-text" type="text" aria-label="Color value" spellcheck="false" value={typedText} {disabled} oninput={(event) => textChange(event.currentTarget.value)} onblur={() => { if (invalidText) { typedText = formatColor(color, currentFormat); invalidText = false; } }} />
-    {#if showFormatToggle}<button class="format-toggle" type="button" {disabled} aria-label="Change color format" onclick={cycleFormat}>{currentFormat}</button>{/if}
+    <button type="button" class={`swatch-trigger ${classNames.swatch ?? ''}`} style:background-color={value ? color : 'transparent'} aria-label="Open color picker" aria-expanded={open} {disabled} onclick={() => open = !open}></button>
+    <input class="bf-input color-text" type="text" aria-label="Color value" placeholder="Choose a color" spellcheck="false" value={typedText} {disabled} oninput={(event) => textChange(event.currentTarget.value)} onblur={() => { if (invalidText) { typedText = value ? formatColor(color, currentFormat) : ''; invalidText = false; } }} />
+    {#if showFormatToggle}<button class="format-toggle" type="button" {disabled} aria-label={`${currentFormat.toUpperCase()} format, change color format`} onclick={cycleFormat}>{currentFormat}</button>{/if}
     <button class="bf-input-action" type="button" {disabled} aria-label={copied ? 'Copied color' : 'Copy color'} onclick={copy}><Icon name={copied ? 'Check' : 'Copy'} size={15} /></button>
   </div>
 

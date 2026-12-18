@@ -112,13 +112,13 @@
   .bf-chat-message--own .bf-chat-message-content { align-items: flex-end; }
   .bf-chat-message-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; min-height: 1.5rem; padding-left: 0.35rem; }
   .bf-chat-message-author { font-size: 0.78rem; font-weight: 700; }
-  .bf-chat-message-role { color: #747a77; font-size: 0.72rem; font-weight: 450; }
+  .bf-chat-message-role { color:#536158; font-size: 0.72rem; font-weight: 450; }
   .bf-chat-message-bubble { min-width: 0; padding: 0.7rem 0.85rem; border: 1px solid #e5e7e5; border-radius: 15px 15px 15px 4px; background: white; box-shadow: 0 1px 3px rgb(32 33 36 / 4%); }
   .bf-chat-message--own .bf-chat-message-bubble { border-color: #dfe3e0; border-radius: 15px 15px 4px 15px; background: #f1f3f1; }
   .bf-chat-message--selected .bf-chat-message-bubble { border-color: #8e9c94; box-shadow: 0 0 0 2px rgb(48 52 56 / 8%); }
   .bf-chat-message-image { display: block; width: min(100%, 360px); max-height: 280px; margin-bottom: 0.6rem; border-radius: 8px; object-fit: cover; }
   .bf-chat-message-text { overflow-wrap: anywhere; font-size: 0.875rem; line-height: 1.55; }
-  .bf-chat-message-time { display: block; margin-top: 0.4rem; color: #747a77; font-size: 0.67rem; text-align: right; }
+  .bf-chat-message-time { display: block; margin-top: 0.4rem; color:#536158; font-size: 0.67rem; text-align: right; }
   .bf-chat-message-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; padding: 0.2rem; border: 1px solid #e2e5e2; border-radius: 9px; background: white; box-shadow: 0 4px 14px rgb(32 33 36 / 7%); }
   .bf-chat-message-select { display: grid; flex: none; place-items: center; width: 24px; height: 24px; margin-bottom: 0.5rem; padding: 0; border: 1px solid #cdd3cf; border-radius: 50%; background: white; color: white; cursor: pointer; opacity: 0; }
   .bf-chat-message:hover .bf-chat-message-select, .bf-chat-message:focus-within .bf-chat-message-select, .bf-chat-message--selected .bf-chat-message-select { opacity: 1; }

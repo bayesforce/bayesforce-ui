@@ -12,11 +12,12 @@
   export type KanbanColumn = { id: string; title: string; cards: KanbanCard[]; limit?: number; color?: string };
   let {
     columns = $bindable<KanbanColumn[]>([]),
-    onChange, onCardClick, onCardAction, onCardAdd,
+    onColumnsChange, onChange, onCardClick, onCardAction, onCardAdd,
     searchable = true, collapsible = true, allowAdd = true,
     variant = 'classic', class: className = ''
   }: {
     columns?: KanbanColumn[];
+    onColumnsChange?: (columns: KanbanColumn[]) => void;
     onChange?: (columns: KanbanColumn[]) => void;
     onCardClick?: (card: KanbanCard) => void;
     onCardAction?: (action: 'edit' | 'duplicate' | 'delete', card: KanbanCard) => void;
@@ -49,6 +50,7 @@
     const index = before ? destination.cards.findIndex((item) => item.id === before) : -1;
     destination.cards.splice(index < 0 ? destination.cards.length : index, 0, card);
     columns = next;
+    onColumnsChange?.(next);
     onChange?.(next);
     dragging = null;
   }
@@ -66,7 +68,7 @@
     if (onCardAdd) onCardAdd(columnId, title);
     else {
       const next = columns.map((column) => column.id === columnId ? { ...column, cards: [...column.cards, { id: crypto.randomUUID(), title }] } : column);
-      columns = next; onChange?.(next);
+      columns = next; onColumnsChange?.(next); onChange?.(next);
     }
     draft = ''; adding = '';
   }
@@ -76,12 +78,13 @@
     if (action === 'delete') columns = columns.map((column) => ({ ...column, cards: column.cards.filter((item) => item.id !== card.id) }));
     if (action === 'duplicate') columns = columns.map((column) => column.id === columnId ? { ...column, cards: [...column.cards, { ...card, id: crypto.randomUUID(), title: `${card.title} copy` }] } : column);
     if (action === 'edit') return;
+    onColumnsChange?.(columns);
     onChange?.(columns);
   }
 </script>
 <div class={`bf-kanban-board bf-kanban-board--${variant} ${className}`}>
   {#if searchable}<label class="bf-kanban__search"><Icon name="Search" size="sm" /><input bind:this={searchInput} bind:value={query} aria-label="Filter cards" placeholder="Filter cards by title, tag, or description" />{#if query}<button type="button" aria-label="Clear filter" onclick={() => { query = ''; searchInput?.focus(); }}><Icon name="Close" size="xs" /></button>{/if}</label>{/if}
-  <div class="bf-kanban" aria-label="Kanban board">
+  <div class="bf-kanban" role="region" aria-label="Kanban board">
     {#each columns as column, columnIndex (column.id)}
       <section class:bf-kanban__collapsed={collapsed.includes(column.id)} style={`--bf-kanban-accent:${column.color ?? '#526c62'}`} ondragover={(event) => event.preventDefault()} ondrop={(event) => drop(event, column.id)} aria-label={column.title}>
         <header><span class="bf-kanban__accent"></span><h3>{column.title}</h3><span class:bf-kanban__over-limit={!!column.limit && column.cards.length > column.limit} class="bf-kanban__count">{column.cards.length}{#if column.limit} / {column.limit}{/if}</span><span class="bf-kanban__head-spacer"></span>

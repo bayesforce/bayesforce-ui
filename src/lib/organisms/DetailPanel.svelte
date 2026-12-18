@@ -9,7 +9,7 @@
   export type DetailTab = { id: string; label: string; fields: DetailField[] };
   let {
     open = $bindable(false), title, subtitle, fields = [], tabs = [], width,
-    avatar, status, statusColor = "success", editLabel = "Edit details", onEdit, onClose,
+    avatar, status, statusColor = "success", editLabel = "Edit details", onEdit, onClose, class: className = "",
   }: {
     open?: boolean;
     title: string;
@@ -23,6 +23,7 @@
     editLabel?: string;
     onEdit?: () => void;
     onClose?: () => void;
+    class?: string;
   } = $props();
   let active = $state("");
   let current = $derived(tabs.find((tab) => tab.id === active) ?? tabs[0]);
@@ -32,7 +33,7 @@
   <button type="button" class="bf-detail__edit" onclick={onEdit}><Icon name="Edit" size="sm" />{editLabel}</button>
 {/snippet}
 
-<Drawer bind:open title="Details" description="Entity overview" {width} {onClose} footer={onEdit ? editFooter : undefined}>
+<Drawer bind:open title="Details" description="Entity overview" {width} {onClose} footer={onEdit ? editFooter : undefined} class={className}>
   {#snippet children()}
     <section class="bf-detail__identity" aria-label={`${title} profile`}>
       <Avatar name={title} src={avatar} size="xl" />

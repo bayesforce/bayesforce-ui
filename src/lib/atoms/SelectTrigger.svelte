@@ -13,9 +13,9 @@
 </script>
 
 <div class={`bf-select-field ${className}`}>
-  {#if label}<label class="bf-select-field__label" for={id}>{label}</label>{/if}
+  {#if label}<label id={`${id}-label`} class="bf-select-field__label" for={id}>{label}</label>{/if}
   <div class={`bf-select-trigger bf-select-trigger--${size}`} class:bf-select-trigger--open={open} class:bf-select-trigger--error={!!error}>
-    <button id={id} type="button" role="combobox" class="bf-select-trigger__main" disabled={disabled} aria-haspopup={popupRole} aria-expanded={open} aria-controls={open ? popupId : undefined} aria-invalid={!!error} aria-describedby={error && typeof error === 'string' || helperText ? messageId : undefined} onclick={onToggle} {onkeydown}>
+    <button id={id} type="button" role="combobox" class="bf-select-trigger__main" disabled={disabled} aria-labelledby={label ? `${id}-label` : undefined} aria-haspopup={popupRole} aria-expanded={open} aria-controls={open ? popupId : undefined} aria-invalid={!!error} aria-describedby={error && typeof error === 'string' || helperText ? messageId : undefined} onclick={onToggle} {onkeydown}>
       {#if prefixIcon}<Icon name={prefixIcon} size="sm" />{/if}
       <span class="bf-select-trigger__value" class:bf-select-trigger__value--placeholder={!display && !children}>
         {#if children}{@render children()}{:else}{display || placeholder}{/if}

@@ -85,11 +85,11 @@
 
 <div bind:this={root} class={`bf-tree ${showLines ? 'bf-tree--lines' : ''} ${className}`} role="tree" aria-multiselectable={multiple || undefined} tabindex="-1">
   {#each visible as { node, depth, parent, position, setSize } (node.id)}
-    <div class="bf-tree__row" style:--bf-tree-depth={depth - 1}>
-      {#if node.children?.length}
-        <button type="button" class="bf-tree__toggle" aria-label={`${expandedKeys.includes(node.id) ? 'Collapse' : 'Expand'} ${typeof node.label === 'string' ? node.label : 'node'}`} aria-expanded={expandedKeys.includes(node.id)} disabled={node.disabled} tabindex="-1" onclick={() => expand(node)}><span class:bf-tree__chevron--open={expandedKeys.includes(node.id)}><Icon name="ChevronRight" size="xs" /></span></button>
-      {:else}<span class="bf-tree__toggle bf-tree__toggle--empty" aria-hidden="true"></span>{/if}
+    <div class="bf-tree__row" role="presentation" style:--bf-tree-depth={depth - 1}>
       <div class="bf-tree__item" class:bf-tree__item--selected={selectedKeys.includes(node.id)} class:bf-tree__item--disabled={node.disabled} role="treeitem" data-tree-key={String(node.id)} aria-level={depth} aria-posinset={position} aria-setsize={setSize} aria-expanded={node.children?.length ? expandedKeys.includes(node.id) : undefined} aria-selected={selectable ? selectedKeys.includes(node.id) : undefined} aria-disabled={node.disabled || undefined} tabindex={node.disabled ? -1 : (focusedId ?? visible.find(({ node }) => !node.disabled)?.node.id) === node.id ? 0 : -1} onkeydown={keydown} onclick={() => { if (node.disabled) return; focusedId = node.id; select(node); if (node.children?.length) expand(node); }}>
+        {#if node.children?.length}
+          <button type="button" class="bf-tree__toggle" aria-label={`${expandedKeys.includes(node.id) ? 'Collapse' : 'Expand'} ${typeof node.label === 'string' ? node.label : 'node'}`} aria-expanded={expandedKeys.includes(node.id)} disabled={node.disabled} tabindex="-1" onclick={(event) => { event.stopPropagation(); expand(node); }}><span class:bf-tree__chevron--open={expandedKeys.includes(node.id)}><Icon name="ChevronRight" size="xs" /></span></button>
+        {:else}<span class="bf-tree__toggle bf-tree__toggle--empty" aria-hidden="true"></span>{/if}
         {#if showCheckboxes}
           {#if !canSelect || canSelect(node)}<span class="bf-tree__checkbox" class:bf-tree__checkbox--checked={selectedKeys.includes(node.id)} aria-hidden="true">{#if selectedKeys.includes(node.id)}<Icon name="Check" size="xs" />{/if}</span>{:else}<span class="bf-tree__checkbox bf-tree__checkbox--placeholder" aria-hidden="true"></span>{/if}
         {/if}

@@ -104,8 +104,8 @@
 
 <style>
   .bf-code-display { --code-bg: #22262a; --code-surface: #2b3035; --code-text: #edf0ee; --code-muted: #a6aeaa; --code-border: #3b4144; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--code-border); border-radius: 10px; background: var(--code-bg); color: var(--code-text); font: 13px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; box-shadow: 0 4px 18px rgb(32 33 36 / 8%); }
-  .bf-code-display--light { --code-bg: #fbfcfb; --code-surface: #f2f4f2; --code-text: #27302b; --code-muted: #67716c; --code-border: #e2e6e2; }
-  .bf-code-display--minimal { --code-bg: transparent; --code-surface: transparent; --code-text: #27302b; --code-muted: #67716c; --code-border: #e2e6e2; box-shadow: none; }
+  .bf-code-display--light { --code-bg: #fbfcfb; --code-surface: #f2f4f2; --code-text: #27302b; --code-muted: #4b5851; --code-border: #e2e6e2; }
+  .bf-code-display--minimal { --code-bg: transparent; --code-surface: transparent; --code-text: #27302b; --code-muted: #4b5851; --code-border: #e2e6e2; box-shadow: none; }
   .bf-code-display-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 40px; padding: 0.4rem 0.8rem; border-bottom: 1px solid var(--code-border); background: var(--code-surface); font-family: var(--bf-font-body, sans-serif); }
   .bf-code-display-meta, .bf-code-display-filename { display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0; }
   .bf-code-display-filename { overflow: hidden; font-size: 0.75rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
@@ -116,7 +116,7 @@
   .bf-code-display-body { overflow: auto; padding: 0.7rem 0; }
   .bf-code-display-line { display: grid; grid-template-columns: auto minmax(0, 1fr); width: max-content; min-width: 100%; border-left: 3px solid transparent; }
   .bf-code-display-line[data-line-numbers='false'] { grid-template-columns: minmax(0, 1fr); }
-  .bf-code-display-line--dimmed { opacity: 0.38; }
+  .bf-code-display-line--dimmed { background: rgb(255 255 255 / 3%); }
   .bf-code-display-line--add, .bf-code-display-line--green { border-left-color: #4a9b72; background: rgb(74 155 114 / 14%); }
   .bf-code-display-line--remove, .bf-code-display-line--red { border-left-color: #b7656a; background: rgb(183 101 106 / 15%); }
   .bf-code-display-line--yellow { border-left-color: #b89455; background: rgb(184 148 85 / 16%); }
@@ -128,12 +128,12 @@
   .bf-code-display--wrap .bf-code-display-line { width: 100%; }
   .bf-code-display--wrap .bf-code-display-code { overflow-wrap: anywhere; white-space: pre-wrap; }
   .bf-code-display :global(.hljs-keyword), .bf-code-display :global(.hljs-selector-tag) { color: #c5a3df; }
-  .bf-code-display :global(.hljs-string), .bf-code-display :global(.hljs-attr) { color: #8fceaa; }
+  .bf-code-display :global(.hljs-string), .bf-code-display :global(.hljs-attr) { color: #a8d8b1; }
   .bf-code-display :global(.hljs-number), .bf-code-display :global(.hljs-literal) { color: #e4ad7f; }
-  .bf-code-display :global(.hljs-comment) { color: #9ba8a1; font-style: italic; }
-  .bf-code-display :global(.hljs-title), .bf-code-display :global(.hljs-function) { color: #98c4de; }
-  .bf-code-display--light :global(.hljs-keyword), .bf-code-display--minimal :global(.hljs-keyword) { color: #70518a; }
-  .bf-code-display--light :global(.hljs-string), .bf-code-display--minimal :global(.hljs-string) { color: #27754d; }
+  .bf-code-display :global(.hljs-comment) { color: #aeb8b1; font-style: italic; }
+  .bf-code-display :global(.hljs-title), .bf-code-display :global(.hljs-function) { color: #a5c8e6; }
+  .bf-code-display--light :global(.hljs-keyword), .bf-code-display--minimal :global(.hljs-keyword) { color:#536158; }
+  .bf-code-display--light :global(.hljs-string), .bf-code-display--minimal :global(.hljs-string), .bf-code-display--light :global(.hljs-attr), .bf-code-display--minimal :global(.hljs-attr) { color: #27754d; }
   .bf-code-display--light :global(.hljs-number), .bf-code-display--minimal :global(.hljs-number) { color: #a45f34; }
   .bf-code-display--light :global(.hljs-comment), .bf-code-display--minimal :global(.hljs-comment) { color: #69756e; }
   .bf-code-display--light :global(.hljs-title), .bf-code-display--minimal :global(.hljs-title) { color: #386987; }

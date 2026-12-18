@@ -41,3 +41,5 @@ pnpm storybook
 ```
 
 Components are organized as atoms, molecules, and organisms in `src/lib`. Stories live in `stories` and can be built with `pnpm storybook:build`.
+
+See [the component API guide](docs/API.md) for state, callbacks, styling, and accessibility conventions. Install the browser once with `pnpm exec playwright install chromium`, then run `pnpm test` for browser behavior and accessibility checks. Python 3 serves the built Storybook during these tests.

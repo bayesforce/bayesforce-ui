@@ -31,6 +31,7 @@
 {#snippet badgeContent()}
   {#if visible}
     <span {...attributes} data-bf-color={color} data-variant={variant} data-pulse={pulse}
+      role={wrapper ? 'status' : undefined}
       class={`bf-badge bf-badge--${size} ${wrapper ? `bf-badge--floating bf-badge--${placement}` : ''} ${wrapper && dot ? 'bf-badge--floating-dot' : ''} ${wrapper ? '' : className} ${classNames.badge ?? ''} ${wrapper ? '' : classNames.root ?? ''}`}
       style={wrapper ? inlineOffset : undefined}
       aria-label={wrapper && dot ? 'New notification' : wrapper && hasCount ? `${displayCount} notifications` : undefined}>
@@ -58,6 +59,7 @@
   .bf-badge--lg { min-height: 27px; padding: 6px 12px; font-size: 13px; }
   .bf-badge[data-variant='subtle'] { border-color: var(--bf-item-line); background: var(--bf-item-soft); color: var(--bf-item-ink); }
   .bf-badge[data-variant='solid'] { background: var(--bf-item-base); color: white; }
+  .bf-badge[data-bf-color='warning'][data-variant='solid'] { background: #8b642a; }
   .bf-badge[data-variant='outline'] { border-color: var(--bf-item-base); background: transparent; color: var(--bf-item-ink); }
   .bf-badge-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--bf-item-base); }
   .bf-badge-wrapper { position: relative; display: inline-flex; vertical-align: middle; }

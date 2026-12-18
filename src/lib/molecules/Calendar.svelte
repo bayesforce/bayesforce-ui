@@ -3,6 +3,7 @@
   import Icon from '../atoms/Icon.svelte';
   import { dateKey, dayNumber, initialCalendarDate, monthDays, sameDay, weekdays, type CalendarEvent, type DateValue } from './dateMath.js';
   export type { CalendarEvent, DateValue } from './dateMath.js';
+  const accessibleDate = new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
 
   let { range = false, defaultValue = range ? [null, null] as [null, null] : null, value = $bindable<DateValue>(defaultValue), onValueChange, amountOfMonths = 1, events = [], minDate, maxDate, size = 'md', class: className = '' }: {
     range?: boolean; defaultValue?: DateValue; value?: DateValue; onValueChange?: (value: DateValue) => void; amountOfMonths?: 1 | 2;
@@ -41,7 +42,7 @@
     const first = new Date(view.getFullYear(), view.getMonth(), 1).getTime();
     const afterLast = new Date(view.getFullYear(), view.getMonth() + amountOfMonths, 1).getTime();
     if (next.getTime() < first || next.getTime() >= afterLast) view = new Date(next.getFullYear(), next.getMonth(), 1);
-    void tick().then(() => root?.querySelector<HTMLElement>(`.bf-calendar__day[aria-label="${dateKey(next)}"]`)?.focus());
+    void tick().then(() => root?.querySelector<HTMLElement>(`.bf-calendar__day[data-date="${dateKey(next)}"]`)?.focus());
   }
   function eventsFor(date: Date) { return events.filter((event) => { const d = typeof event.date === 'string' ? /^\d{4}-\d{2}-\d{2}$/.test(event.date) ? new Date(Number(event.date.slice(0, 4)), Number(event.date.slice(5, 7)) - 1, Number(event.date.slice(8, 10))) : new Date(event.date) : event.date; return sameDay(d, date); }); }
 </script>
@@ -57,7 +58,7 @@
           {#each monthDays(month.getFullYear(), month.getMonth()) as date, index (date?.getTime() ?? `empty-${index}`)}
             {#if date}
               {@const marked = eventsFor(date)}
-              <button type="button" class="bf-calendar__day" class:bf-calendar__day--selected={range ? sameDay(date, start) || sameDay(date, end) : sameDay(date, value instanceof Date ? value : null)} class:bf-calendar__day--range={!!start && !!end && dayNumber(date) > dayNumber(start) && dayNumber(date) < dayNumber(end)} class:bf-calendar__day--today={sameDay(date, today)} disabled={!allowed(date)} aria-label={dateKey(date)} aria-pressed={range ? sameDay(date, start) || sameDay(date, end) : sameDay(date, value instanceof Date ? value : null)} onclick={() => choose(date)} onkeydown={(event) => dayKeydown(event, date)}>
+              <button type="button" class="bf-calendar__day" class:bf-calendar__day--selected={range ? sameDay(date, start) || sameDay(date, end) : sameDay(date, value instanceof Date ? value : null)} class:bf-calendar__day--range={!!start && !!end && dayNumber(date) > dayNumber(start) && dayNumber(date) < dayNumber(end)} class:bf-calendar__day--today={sameDay(date, today)} data-date={dateKey(date)} disabled={!allowed(date)} aria-label={accessibleDate.format(date)} aria-pressed={range ? sameDay(date, start) || sameDay(date, end) : sameDay(date, value instanceof Date ? value : null)} onclick={() => choose(date)} onkeydown={(event) => dayKeydown(event, date)}>
                 <span>{date.getDate()}</span>{#if marked.length}<span class="bf-calendar__dots" aria-label={`${marked.length} events`}>{#each marked as event}<i style:background-color={event.color ?? '#69766c'} title={event.title}></i>{/each}</span>{/if}
               </button>
             {:else}<span aria-hidden="true"></span>{/if}

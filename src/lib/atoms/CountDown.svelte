@@ -80,7 +80,7 @@
   .bf-countdown--sm { font-size: 0.78rem; }
   .bf-countdown--md { font-size: 0.9rem; }
   .bf-countdown--lg { font-size: 1.12rem; }
-  .bf-countdown--warning { color: #946b32; }
+  .bf-countdown--warning { color:#536158; }
   .bf-countdown--danger { color: #ad4b52; }
   .bf-countdown--pill { padding: 0.35rem 0.7rem; border: 1px solid #e1e4e1; border-radius: 999px; background: #f6f7f6; }
   .bf-countdown-label { color: #68706b; font-size: 0.8em; font-weight: 500; }

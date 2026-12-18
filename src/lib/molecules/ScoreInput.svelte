@@ -1,11 +1,11 @@
 <script lang="ts">
   import Icon from '../atoms/Icon.svelte';
   export type ScoreGrade = { score: number; letter?: string; label?: string };
-  let { grades = 5, value = $bindable<number | ScoreGrade | undefined>(), onChange, variant = 'boxes', showLetters = true, size = 'md', disabled = false, readOnly = false, error = false, class: className = '' }: { grades?: number | ScoreGrade[]; value?: number | ScoreGrade; onChange?: (grade: ScoreGrade) => void; variant?: 'boxes' | 'stars' | 'pills'; showLetters?: boolean; size?: 'sm' | 'md' | 'lg'; disabled?: boolean; readOnly?: boolean; error?: boolean | string; class?: string } = $props();
+  let { grades = 5, value = $bindable<number | undefined>(), onValueChange, onChange, variant = 'boxes', showLetters = true, size = 'md', disabled = false, readOnly = false, error = false, class: className = '' }: { grades?: number | ScoreGrade[]; value?: number; onValueChange?: (score: number) => void; onChange?: (grade: ScoreGrade) => void; variant?: 'boxes' | 'stars' | 'pills'; showLetters?: boolean; size?: 'sm' | 'md' | 'lg'; disabled?: boolean; readOnly?: boolean; error?: boolean | string; class?: string } = $props();
   let gradeList = $derived<ScoreGrade[]>(typeof grades === 'number' ? Array.from({ length: Math.max(0, grades) }, (_, index) => ({ score: index + 1 })) : grades);
-  let selected = $derived(typeof value === 'number' ? value : value?.score ?? 0);
+  let selected = $derived(value ?? 0);
   let hovered = $state(0);
-  function choose(grade: ScoreGrade) { if (disabled || readOnly) return; value = grade; onChange?.(grade); }
+  function choose(grade: ScoreGrade) { if (disabled || readOnly) return; value = grade.score; onValueChange?.(grade.score); onChange?.(grade); }
 </script>
 <div class={`bf-score bf-score--${variant} bf-score--${size} ${className}`} data-error={Boolean(error)} role="group" aria-label="Score">
   {#each gradeList as grade (grade.score)}

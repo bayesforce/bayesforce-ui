@@ -126,6 +126,7 @@ export { default as Drawer } from './organisms/Drawer.svelte';
 export { default as DrawerPush } from './organisms/DrawerPush.svelte';
 export { default as CodeEditor } from './organisms/CodeEditor.svelte';
 export { default as JSONEditor } from './organisms/JSONEditor.svelte';
+export type { JsonValue } from './organisms/JSONEditor.svelte';
 export { default as TerminalEditor } from './organisms/TerminalEditor.svelte';
 export { default as TextEditor } from './organisms/TextEditor.svelte';
 export { default as Kanban } from './organisms/Kanban.svelte';

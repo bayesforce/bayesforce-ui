@@ -4,7 +4,7 @@
 
   let {
     open = $bindable(false), title, description, content, children, footer,
-    width = "420px", side = "right", onClose,
+    width = "420px", side = "right", onClose, class: className = "",
   }: {
     open?: boolean;
     title?: string;
@@ -15,6 +15,7 @@
     width?: string;
     side?: "left" | "right";
     onClose?: () => void;
+    class?: string;
   } = $props();
 
   function close() {
@@ -24,7 +25,7 @@
   }
 </script>
 
-<div class="bf-drawer-push" class:bf-drawer-push--open={open} data-side={side} style={`--bf-drawer-width:${width}`}>
+<div class={`bf-drawer-push ${className}`} class:bf-drawer-push--open={open} data-side={side} style={`--bf-drawer-width:${width}`}>
   <div class="bf-drawer-push__page">{@render children?.()}</div>
   <aside class="bf-drawer-push__panel" aria-label={title ?? "Details"} aria-hidden={!open} inert={!open}>
     <header class="bf-drawer-push__header">

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import Chip from '../atoms/Chip.svelte';
-  let { value = $bindable<string[]>([]), suggestions = [], placeholder = 'Add tag', canAddNew = true, maxTags, size = 'md', disabled = false, error = false, readOnly = false, onChange, class: className = '' }: { value?: string[]; suggestions?: string[]; placeholder?: string; canAddNew?: boolean; maxTags?: number; size?: 'sm' | 'md' | 'lg'; disabled?: boolean; error?: boolean | string; readOnly?: boolean; onChange?: (tags: string[]) => void; class?: string } = $props();
+  let { value = $bindable<string[]>([]), suggestions = [], placeholder = 'Add tag', canAddNew = true, maxTags, size = 'md', disabled = false, error = false, readOnly = false, onValueChange, onChange, class: className = '' }: { value?: string[]; suggestions?: string[]; placeholder?: string; canAddNew?: boolean; maxTags?: number; size?: 'sm' | 'md' | 'lg'; disabled?: boolean; error?: boolean | string; readOnly?: boolean; onValueChange?: (tags: string[]) => void; onChange?: (tags: string[]) => void; class?: string } = $props();
   let root: HTMLDivElement;
   let input: HTMLInputElement;
   let query = $state('');
@@ -9,8 +9,8 @@
   let active = $state(0);
   let matches = $derived(suggestions.filter((item) => !value.includes(item) && item.toLowerCase().includes(query.toLowerCase())));
   onMount(() => { const outside = (event: PointerEvent) => { if (!root?.contains(event.target as Node)) open = false; }; document.addEventListener('pointerdown', outside); return () => document.removeEventListener('pointerdown', outside); });
-  function add(tag: string) { const clean = tag.trim(); if (!clean || value.includes(clean) || (maxTags !== undefined && value.length >= maxTags) || (!canAddNew && !suggestions.includes(clean))) return; value = [...value, clean]; onChange?.(value); query = ''; open = false; input?.focus(); }
-  function remove(tag: string) { if (disabled || readOnly) return; value = value.filter((item) => item !== tag); onChange?.(value); }
+  function add(tag: string) { const clean = tag.trim(); if (!clean || value.includes(clean) || (maxTags !== undefined && value.length >= maxTags) || (!canAddNew && !suggestions.includes(clean))) return; value = [...value, clean]; onValueChange?.(value); onChange?.(value); query = ''; open = false; input?.focus(); }
+  function remove(tag: string) { if (disabled || readOnly) return; value = value.filter((item) => item !== tag); onValueChange?.(value); onChange?.(value); }
   function key(event: KeyboardEvent) { if (event.key === 'Enter' || event.key === ',') { event.preventDefault(); add(open && matches[active] ? matches[active] : query); } else if (event.key === 'Backspace' && !query && value.length) remove(value[value.length - 1]); else if (event.key === 'ArrowDown') { open = true; active = Math.min(matches.length - 1, active + 1); } else if (event.key === 'Escape') open = false; }
 </script>
 <div bind:this={root} class={`bf-tags bf-input-shell bf-input-shell--${size} ${className}`} data-error={Boolean(error)} data-disabled={disabled}>

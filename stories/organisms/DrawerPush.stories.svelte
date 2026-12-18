@@ -41,6 +41,6 @@
   .metrics div { padding:17px;border:1px solid #e6eae8;border-radius:9px; }
   .metrics span { display:block;color:#69736f;font-size:11px; }
   .metrics strong { display:block;margin-top:7px;font-size:20px; }
-  dl { margin:16px 0 24px; } dl div { padding:13px 0;border-bottom:1px solid #edf0ee; } dt { color:#6c7773;font-size:11px; } dd { margin:5px 0 0;font-size:13px;font-weight:700; }
-  .event { display:flex;align-items:center;gap:12px; } .event span { color:#73807a;font-size:11px; }
+  dl { margin:16px 0 24px; } dl div { padding:13px 0;border-bottom:1px solid #edf0ee; } dt { color:#536158;font-size:11px; } dd { margin:5px 0 0;font-size:13px;font-weight:700; }
+  .event { display:flex;align-items:center;gap:12px; } .event span { color:#536158;font-size:11px; }
 </style>
