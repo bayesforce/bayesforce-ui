@@ -68,7 +68,7 @@ export type { LatexErrorMode } from './atoms/latexRender.js';
 export type { TypographySize, TypographyColor, TypographyFont, TypographyAlign, TypographyDecoration } from './atoms/typographyTypes.js';
 
 export { default as CheckboxGroup } from './molecules/CheckboxGroup.svelte';
-export type { ChoiceOption } from './molecules/CheckboxGroup.svelte';
+export type { ChoiceOption, CheckboxGroupClassNames } from './molecules/CheckboxGroup.svelte';
 export { default as RadioGroup } from './molecules/RadioGroup.svelte';
 export { default as Accordion } from './molecules/Accordion.svelte';
 export type { AccordionItem, AccordionClassNames } from './molecules/Accordion.svelte';

@@ -121,3 +121,15 @@ test('accordion keeps independent panels open and labels their content', async (
   await expect(support).toHaveAttribute('aria-expanded', 'true');
   await expect(page.getByRole('button', { name: 'Archived workspace' })).toBeDisabled();
 });
+
+test('checkbox cards toggle from the whole label and keyboard', async ({ page }) => {
+  await story(page, 'molecules-checkboxgroup--card-choices');
+  const push = page.getByRole('checkbox', { name: /Push notifications/ });
+  await page.getByText('Updates on your device as they happen').click();
+  await expect(push).toBeChecked();
+  await expect(page.locator('.sample > p')).toHaveText('Selected: email, push');
+  await push.focus();
+  await page.keyboard.press('Space');
+  await expect(push).not.toBeChecked();
+  await expect(page.getByRole('checkbox', { name: /Legacy channel/ })).toBeDisabled();
+});
