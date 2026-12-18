@@ -7,7 +7,8 @@
 .bf-choice-group--default .bf-choice-group__item>.bf-choice{display:inline-flex}
 .bf-choice-group__item--disabled{opacity:.52}
 .bf-choice-group__description{display:block;margin:3px 0 0 25px;color:#536158;font-size:12px;line-height:1.45}
-.bf-choice-group__card{display:flex;align-items:flex-start;gap:12px;flex:1 1 200px;padding:14px 15px;border:1px solid #dfe5df;border-radius:10px;background:#fff;cursor:pointer;transition:border-color .16s,background-color .16s,box-shadow .16s}
+.bf-choice-group__card{display:flex;align-items:flex-start;gap:12px;padding:14px 15px;border:1px solid #dfe5df;border-radius:10px;background:#fff;cursor:pointer;transition:border-color .16s,background-color .16s,box-shadow .16s}
+.bf-choice-group--row .bf-choice-group__card{flex:1 1 200px}
 .bf-choice-group__card:hover:not(.bf-choice-group__item--disabled){border-color:#aebeb1;background:#fafbfa}
 .bf-choice-group__card.bf-choice-group__item--selected{border-color:#718b77;background:#f3f7f3;box-shadow:0 0 0 1px #718b77}
 .bf-choice-group__card:focus-within{outline:2px solid var(--bf-graphite);outline-offset:2px}

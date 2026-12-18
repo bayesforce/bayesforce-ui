@@ -23,7 +23,7 @@
   let selected = $state(['email']);
 </script>
 
-<Story name="Playground" args={{ label: 'Notification channels', options: cardOptions, variant: 'card', defaultValue: ['email'], helperText: 'Choose as many as you like.' }} />
+<Story name="Playground" args={{ label: 'Notification channels', options: cardOptions, variant: 'card', defaultValue: ['email'], helperText: 'Choose as many as you like.', class: 'bf-checkbox-story-preview' }} />
 
 <Story name="Card choices" asChild>
   <div class="sample">
@@ -52,6 +52,7 @@
 </Story>
 
 <style>
+  :global(.bf-checkbox-story-preview){max-width:560px}
   .sample{display:grid;gap:20px;max-width:560px;padding:24px;font-family:var(--bf-font-body)}
   .sample p{color:var(--bf-slate-gray);font-size:13px}
 </style>
