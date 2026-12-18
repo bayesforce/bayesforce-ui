@@ -1,4 +1,4 @@
-.bf-loader { display: inline-block; box-sizing: border-box; border: solid currentColor; border-right-color: transparent; border-radius: 50%; animation: bf-loader-spin .7s linear infinite; }
+.bf-loader { display: inline-block; box-sizing: border-box; flex: none; aspect-ratio: 1; border: solid currentColor; border-right-color: transparent; border-radius: 50%; animation: bf-loader-spin .7s linear infinite; }
 .bf-loader--sm { width: 16px; height: 16px; border-width: 2px; }.bf-loader--md { width: 24px; height: 24px; border-width: 2.5px; }.bf-loader--lg { width: 36px; height: 36px; border-width: 3px; }
 .bf-loader--primary { color: #3a453d; }.bf-loader--neutral { color:#536158; }.bf-loader--white { color: #fff; }
 @keyframes bf-loader-spin { to { transform: rotate(360deg); } }
